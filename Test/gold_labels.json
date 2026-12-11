@@ -1,0 +1,337 @@
+{
+  "ardupilot:100845": [
+    "Tuning issue"
+  ],
+  "ardupilot:105866": [
+    "Wire management"
+  ],
+  "ardupilot:107514": [
+    "Hardware",
+    "Tuning issue"
+  ],
+  "ardupilot:12780": [
+    "Tuning issue"
+  ],
+  "ardupilot:129697": [
+    "Tuning issue"
+  ],
+  "ardupilot:13123": [
+    "Motor/ESC"
+  ],
+  "ardupilot:13799": [
+    "Wire management"
+  ],
+  "ardupilot:16808": [
+    "Tuning issue",
+    "Software"
+  ],
+  "ardupilot:17209": [
+    "Damping"
+  ],
+  "ardupilot:17581": [
+    "Motor/ESC"
+  ],
+  "ardupilot:19030": [
+    "Hardware"
+  ],
+  "ardupilot:27516": [
+    "Tuning issue",
+    "Wire management"
+  ],
+  "ardupilot:28112": [
+    "Wire management"
+  ],
+  "ardupilot:3138": [
+    "Power issue"
+  ],
+  "ardupilot:320": [
+    "GPS issue"
+  ],
+  "ardupilot:32462": [
+    "Wire management"
+  ],
+  "ardupilot:3313": [
+    "Motor/ESC"
+  ],
+  "ardupilot:33294": [
+    "Compass/Magnetometer issues"
+  ],
+  "ardupilot:34205": [
+    "Wire management"
+  ],
+  "ardupilot:34536": [
+    "Motor/ESC"
+  ],
+  "ardupilot:35707": [
+    "Tuning issue"
+  ],
+  "ardupilot:4592": [
+    "Motor/ESC",
+    "Compass/Magnetometer issues"
+  ],
+  "ardupilot:4922": [
+    "Calibration"
+  ],
+  "ardupilot:4958": [
+    "Motor/ESC"
+  ],
+  "ardupilot:5135": [
+    "Calibration"
+  ],
+  "ardupilot:51460": [
+    "Hardware",
+    "Motor/ESC"
+  ],
+  "ardupilot:51614": [
+    "Tuning issue"
+  ],
+  "ardupilot:51979": [
+    "Motor/ESC"
+  ],
+  "ardupilot:5432": [
+    "Hardware"
+  ],
+  "ardupilot:5512": [
+    "Calibration"
+  ],
+  "ardupilot:57160": [
+    "Tuning issue"
+  ],
+  "ardupilot:59153": [
+    "Tuning issue"
+  ],
+  "ardupilot:59795": [
+    "Calibration"
+  ],
+  "ardupilot:62009": [
+    "Tuning issue"
+  ],
+  "ardupilot:65917": [
+    "Tuning issue"
+  ],
+  "ardupilot:662": [
+    "Tuning issue"
+  ],
+  "ardupilot:6810": [
+    "Wire management"
+  ],
+  "ardupilot:68283": [
+    "Motor/ESC"
+  ],
+  "ardupilot:708": [
+    "Tuning issue"
+  ],
+  "ardupilot:71298": [
+    "Calibration",
+    "Tuning issue"
+  ],
+  "ardupilot:72246": [
+    "Tuning issue",
+    "Hardware"
+  ],
+  "ardupilot:72517": [
+    "Calibration"
+  ],
+  "ardupilot:7803": [
+    "Electrical",
+    "Wire management"
+  ],
+  "ardupilot:79903": [
+    "Wire management",
+    "Tuning issue"
+  ],
+  "ardupilot:83469": [
+    "Wire management"
+  ],
+  "ardupilot:83960": [
+    "Wire management"
+  ],
+  "ardupilot:9083": [
+    "GPS issue"
+  ],
+  "ardupilot:93590": [
+    "Hardware"
+  ],
+  "ardupilot:98125": [
+    "Tuning issue"
+  ],
+  "ardupilot:98841": [
+    "Tuning issue"
+  ],
+  "px4:11172": [
+    "Software"
+  ],
+  "px4:11644": [
+    "Motor/ESC"
+  ],
+  "px4:16852": [
+    "Tuning issue",
+    "Damping"
+  ],
+  "px4:17741": [
+    "Damping"
+  ],
+  "px4:18790": [
+    "Software",
+    "Sensor"
+  ],
+  "px4:1915": [
+    "Hardware",
+    "Wire management"
+  ],
+  "px4:19678": [
+    "Calibration"
+  ],
+  "px4:20523": [
+    "Motor/ESC",
+    "Wire management"
+  ],
+  "px4:2059": [
+    "Hardware",
+    "Sensor"
+  ],
+  "px4:21044": [
+    "Hardware",
+    "GPS issue"
+  ],
+  "px4:21699": [
+    "Compass/Magnetometer issues",
+    "Tuning issue"
+  ],
+  "px4:21897": [
+    "Wire management"
+  ],
+  "px4:2301": [
+    "Hardware"
+  ],
+  "px4:23459": [
+    "Power issue"
+  ],
+  "px4:2454": [
+    "Compass/Magnetometer issues"
+  ],
+  "px4:25322": [
+    "Hardware",
+    "Calibration"
+  ],
+  "px4:25434": [
+    "Hardware"
+  ],
+  "px4:28595": [
+    "Compass/Magnetometer issues",
+    "Wire management"
+  ],
+  "px4:28755": [
+    "Calibration"
+  ],
+  "px4:2895": [
+    "Power issue"
+  ],
+  "px4:29525": [
+    "Damping"
+  ],
+  "px4:34029": [
+    "Calibration"
+  ],
+  "px4:34470": [
+    "Software"
+  ],
+  "px4:35195": [
+    "GPS issue"
+  ],
+  "px4:36693": [
+    "Power issue"
+  ],
+  "px4:37537": [
+    "Calibration"
+  ],
+  "px4:40710": [
+    "Hardware"
+  ],
+  "px4:40767": [
+    "Software"
+  ],
+  "px4:41652": [
+    "Damping"
+  ],
+  "px4:42808": [
+    "Heating"
+  ],
+  "px4:43902": [
+    "Sensor"
+  ],
+  "px4:44324": [
+    "Hardware"
+  ],
+  "px4:44947": [
+    "Damping"
+  ],
+  "px4:45102": [
+    "Motor/ESC"
+  ],
+  "px4:45408": [
+    "Sensor",
+    "Hardware"
+  ],
+  "px4:45562": [
+    "Calibration",
+    "Sensor"
+  ],
+  "px4:4591": [
+    "Calibration"
+  ],
+  "px4:48398": [
+    "Software"
+  ],
+  "px4:48867": [
+    "Sensor"
+  ],
+  "px4:48893": [
+    "Motor/ESC"
+  ],
+  "px4:49075": [
+    "Motor/ESC"
+  ],
+  "px4:49105": [
+    "Software"
+  ],
+  "px4:49159": [
+    "Sensor"
+  ],
+  "px4:5351": [
+    "Calibration"
+  ],
+  "px4:7595": [
+    "Sensor",
+    "Power issue"
+  ],
+  "px4:7739": [
+    "Calibration"
+  ],
+  "px4:8615": [
+    "Hardware",
+    "Motor/ESC"
+  ],
+  "px4:8866": [
+    "Compass/Magnetometer issues",
+    "Electrical"
+  ],
+  "px4:9365": [
+    "Compass/Magnetometer issues"
+  ],
+  "px4:9956": [
+    "Sensor",
+    "Software"
+  ],
+  "ardupilot:59428": [
+    "Barometer issues"
+  ],
+  "ardupilot:63944": [
+    "Gyroscope issues",
+    "Hardware"
+  ],
+  "ardupilot:2297": [
+    "Wear and tear",
+    "Wire management"
+  ]
+}

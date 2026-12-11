@@ -1,0 +1,284 @@
+{
+  "px4:10331": [
+    "Tuning issue"
+  ],
+  "px4:10991": [
+    "Tuning issue"
+  ],
+  "px4:14102": [
+    "Software",
+    "Tuning issue"
+  ],
+  "px4:15259": [
+    "Tuning issue"
+  ],
+  "px4:17492": [
+    "Tuning issue"
+  ],
+  "px4:20587": [
+    "Tuning issue"
+  ],
+  "px4:20618": [
+    "Tuning issue"
+  ],
+  "px4:21070": [
+    "Hardware"
+  ],
+  "px4:21129": [
+    "Tuning issue"
+  ],
+  "px4:21402": [
+    "Tuning issue"
+  ],
+  "px4:22951": [
+    "Tuning issue"
+  ],
+  "px4:2353": [
+    "Tuning issue"
+  ],
+  "px4:2354": [
+    "Hardware",
+    "Tuning issue"
+  ],
+  "px4:25400": [
+    "Hardware"
+  ],
+  "px4:25417": [
+    "Tuning issue"
+  ],
+  "px4:25467": [
+    "Hardware",
+    "Tuning issue"
+  ],
+  "px4:27104": [
+    "Hardware"
+  ],
+  "px4:27173": [
+    "Tuning issue"
+  ],
+  "px4:28215": [
+    "Tuning issue"
+  ],
+  "px4:2846": [
+    "Hardware"
+  ],
+  "px4:28496": [
+    "Tuning issue"
+  ],
+  "px4:2948": [
+    "Tuning issue"
+  ],
+  "px4:29976": [
+    "Tuning issue"
+  ],
+  "px4:30173": [
+    "Tuning issue"
+  ],
+  "px4:30603": [
+    "Hardware"
+  ],
+  "px4:31144": [
+    "Tuning issue"
+  ],
+  "px4:31345": [
+    "Hardware"
+  ],
+  "px4:31685": [
+    "Hardware"
+  ],
+  "px4:31953": [
+    "Tuning issue"
+  ],
+  "px4:31968": [
+    "Tuning issue"
+  ],
+  "px4:32025": [
+    "Hardware",
+    "Calibration"
+  ],
+  "px4:32278": [
+    "Tuning issue"
+  ],
+  "px4:33419": [
+    "Tuning issue"
+  ],
+  "px4:33705": [
+    "Tuning issue"
+  ],
+  "px4:35326": [
+    "Tuning issue"
+  ],
+  "px4:36455": [
+    "Hardware"
+  ],
+  "px4:37777": [
+    "Hardware"
+  ],
+  "px4:39083": [
+    "Tuning issue"
+  ],
+  "px4:40124": [
+    "Hardware",
+    "Sensor"
+  ],
+  "px4:40198": [
+    "Tuning issue"
+  ],
+  "px4:40866": [
+    "Wire management"
+  ],
+  "px4:41977": [
+    "Software",
+    "Tuning issue"
+  ],
+  "px4:42042": [
+    "Tuning issue"
+  ],
+  "px4:42750": [
+    "Power issue",
+    "Hardware"
+  ],
+  "px4:44208": [
+    "Tuning issue"
+  ],
+  "px4:45761": [
+    "Motor/ESC"
+  ],
+  "px4:47847": [
+    "Tuning issue"
+  ],
+  "px4:48442": [
+    "Hardware"
+  ],
+  "px4:48512": [
+    "Hardware"
+  ],
+  "px4:48613": [
+    "Tuning issue"
+  ],
+  "px4:48650": [
+    "Motor/ESC"
+  ],
+  "px4:48820": [
+    "Hardware",
+    "Software"
+  ],
+  "px4:49032": [
+    "Hardware",
+    "Tuning issue"
+  ],
+  "px4:49066": [
+    "Tuning issue"
+  ],
+  "px4:49166": [
+    "Motor/ESC"
+  ],
+  "px4:7961": [
+    "Tuning issue",
+    "Calibration"
+  ],
+  "px4:8154": [
+    "Tuning issue"
+  ],
+  "px4:9051": [
+    "Tuning issue"
+  ],
+  "px4:9384": [
+    "Hardware",
+    "Tuning issue"
+  ],
+  "ardupilot:23691": [
+    "Compass/Magnetometer issues"
+  ],
+  "ardupilot:69636": [
+    "Electrical",
+    "Wire management"
+  ],
+  "ardupilot:55974": [
+    "Tuning issue"
+  ],
+  "ardupilot:114283": [
+    "Hardware"
+  ],
+  "ardupilot:18553": [
+    "Power issue"
+  ],
+  "ardupilot:18167": [
+    "Tuning issue"
+  ],
+  "ardupilot:85755": [
+    "Tuning issue"
+  ],
+  "ardupilot:16330": [
+    "Motor/ESC"
+  ],
+  "ardupilot:28945": [
+    "Tuning issue"
+  ],
+  "ardupilot:127509": [
+    "Hardware"
+  ],
+  "ardupilot:113149": [
+    "Tuning issue"
+  ],
+  "ardupilot:48182": [
+    "Tuning issue"
+  ],
+  "ardupilot:13462": [
+    "Hardware"
+  ],
+  "ardupilot:14407": [
+    "Compass/Magnetometer issues"
+  ],
+  "ardupilot:11992": [
+    "Tuning issue"
+  ],
+  "ardupilot:25581": [
+    "Power issue"
+  ],
+  "ardupilot:26076": [
+    "Hardware"
+  ],
+  "ardupilot:7733": [
+    "Calibration"
+  ],
+  "ardupilot:991": [
+    "Compass/Magnetometer issues"
+  ],
+  "ardupilot:76906": [
+    "Software"
+  ],
+  "ardupilot:16446": [
+    "Software",
+    "Calibration"
+  ],
+  "ardupilot:126327": [
+    "Software"
+  ],
+  "ardupilot:47436": [
+    "Motor/ESC",
+    "Tuning issue"
+  ],
+  "ardupilot:18963": [
+    "Hardware"
+  ],
+  "ardupilot:78916": [
+    "Hardware",
+    "Tuning issue"
+  ],
+  "ardupilot:16301": [
+    "Damping"
+  ],
+  "ardupilot:15075": [
+    "Wire management"
+  ],
+  "ardupilot:23752": [
+    "Motor/ESC"
+  ],
+  "ardupilot:17262": [
+    "Power issue"
+  ],
+  "ardupilot:17755": [
+    "Tuning issue"
+  ]
+}

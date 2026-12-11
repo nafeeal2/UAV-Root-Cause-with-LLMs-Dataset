@@ -1,0 +1,803 @@
+[
+  {
+    "case_id": "ardupilot:113149",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "z oscillation in position hold",
+    "Thread Link": "https://discuss.ardupilot.org/t/z-oscillation-in-position-hold/113149",
+    "first_author_post": "Hello Gents!  I\u2019m on the newer side to AP and have been working on 5-10\" copters using off the shelf FPV componenets, mostly Speedybee F405\u2019s.\nOne issue I\u2019ve had with this current build as well as 2 earlier macro (8\" and 10\") FPV quads its a Z-oscillation in althold after getting a safe initial tune in stabilize per the Wiki.\nI\u2019ve used both the Wiki\u2019s Tuning Process Instructions as well as TMac\u2019s Arducopter Tuning Youtube video: Arducopter Tuning (AUTOTUNE, PIDs & FILTERS, FLIGHT TESTS!) - YouTube\nI would say I used Andy\u2019s amazing 7\" LR video but I\u2019m going to be honest, I\u2019ve always been a bit overwhelmed by the density of (good!) information in it.\nAnyways, here are 2 recent logs from my flight.  Can I get some help in diagnosing where I went wrong?  I fully understand I potentially need to go back and get some better default values in there so I am open to all advice other than \u201cread the wiki\u201d!\nPer the wiki I have been reducing the PSC_POSZ_P and PSC_VELZ_P values almost down to nil, but the oscillations remain.\n\n\n\nDropbox\n\n\n\n00000047.BIN\nShared with Dropbox\n\n\n\n\n\n\n\n\nDropbox\n\n\n\n00000048.BIN\nShared with Dropbox",
+    "Symptom(s)": "Linear motion"
+  },
+  {
+    "case_id": "ardupilot:114283",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "mapping delta wing fly away",
+    "Thread Link": "https://discuss.ardupilot.org/t/mapping-delta-wing-fly-away/114283",
+    "first_author_post": "Hi Guys, in the past few days I lost one of my mapping drones and Im still struggling to know what cause the problem. I have fly in this area for several years and never have this problem.\nWe were mapping an open pit mine and we take off hand launch the delta wing. It flies to the first point of the mission without problm but suddently the drone start flipping around gaining and losing altittude.\nWe hit RTL, but the dron keep flipping and doing crazy movements while going away with the wind until we lost telemetry.\nHere I attach the Tlog and I appreciate the help.\nTlog file",
+    "Symptom(s)": "Attitude, Linear motion, Navigation"
+  },
+  {
+    "case_id": "ardupilot:11992",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "solved bad altitude hold with 3 4 rc5",
+    "Thread Link": "https://discuss.ardupilot.org/t/solved-bad-altitude-hold-with-3-4-rc5/11992",
+    "first_author_post": "Hi, I have strange altutide hold behavior with 3.4-rc5. (genuine pixracer, ZMR250, 4S, 2204 motors, 5045 props, ~20% hover throttle).\nWith sticks at 50%, the copter moves up/down by 2-3 meters.\n(i have other issues, like compass not calibrated after restart; ekf anomalies; but those are already reported on other topics.)\nHere are my logs and the full param list:\nhttps://drive.google.com/drive/folders/0Bzz1m9D3igS9YXdHTFBfT2R4aUU?usp=sharing\nCan you please help? I cant use any of the modes like this, except stabilize and acro. Would be nice to have a reliable RTL/Land and AltHold.",
+    "Symptom(s)": "CTUN, Linear motion, EKF"
+  },
+  {
+    "case_id": "ardupilot:126327",
+    "source": "ardupilot",
+    "Thread Number": "67",
+    "Thread Title": "missing dataflash logs field prtn",
+    "Thread Link": "https://discuss.ardupilot.org/t/missing-dataflash-logs-field-prtn/126327",
+    "first_author_post": "Hello there guys,\nI have a quadcopter who has been developing a rather strange issue where ATC_INPUT_TC parameter has been changing it\u2019s value from one boot to the other, changes the value from ATC_INPUT_TC = 0.34 to ATC_INPUT_TC = -1, a negative value!\nI\u2019m not the one who personally flies it so I\u2019m trying to understand what\u2019s going on. The pilot uses QGroundControl 4.3 and from his information no tunning parameters where changed by him.\nI\u2019ve looked into the code and figured out that there is a LOG_PARAMTUNE_MSG that is logged in the Copter code under the tag PRTN, but I can\u2019t find this messages on the log files.\nIn the Onboard Copter Log Messages page it states \u201cPlane Parameter Tuning data\u201d so at first I thought is was only a Plane msg but it is referenced on the Copter code\nstruct PACKED log_ParameterTuning {\n    LOG_PACKET_HEADER;\n    uint64_t time_us;\n    uint8_t  parameter;     // parameter we are tuning, e.g. 39 is CH6_CIRCLE_RATE\n    float    tuning_value;  // normalized value used inside tuning() function\n    float    tuning_min;    // tuning minimum value\n    float    tuning_max;    // tuning maximum value\n};\n\nvoid Copter::Log_Write_Parameter_Tuning(uint8_t param, float tuning_val, float tune_min, float tune_max)\n{\n    struct log_ParameterTuning pkt_tune = {\n        LOG_PACKET_HEADER_INIT(LOG_PARAMTUNE_MSG),\n        time_us        : AP_HAL::micros64(),\n        parameter      : param,\n        tuning_value   : tuning_val,\n        tuning_min     : tune_min,\n        tuning_max     : tune_max\n    };\n\n    logger.WriteBlock(&pkt_tune, sizeof(pkt_tune));\n}\n\nI also checked in the LOG_BITMASK and don\u2019t appear to be an option to enable/disable this log message.\nCan you give me some guidance on this issue?\nThank you in advance for everything.",
+    "Symptom(s)": "Tuning"
+  },
+  {
+    "case_id": "ardupilot:127509",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "hexacopter of 17 kg uncontrollably rotated and no yaw control at the time of autotuning yawd",
+    "Thread Link": "https://discuss.ardupilot.org/t/hexacopter-of-17-kg-uncontrollably-rotated-and-no-yaw-control-at-the-time-of-autotuning-yawd/127509",
+    "first_author_post": "Hello ArduPilot Community,\nI encountered an issue with my 17kg hexacopter during the tuning process and am seeking advice to diagnose the problem.\nTuning Steps:\n\nQUIK TUNE: Completed successfully.\nAUTO TUNING:\n\n\nRoll: Tuned without issues.\nPitch: Tuned without issues.\nYaw: Successfully tuned.\n\n\nYawD Tuning: Began the process, but encountered issues shortly after.\n\nProblem Description:\nThe drone started twitching shortly after initiating YawD tuning.\nApproximately one minute later, I received an error message: \u201cVehicle Failed to Level, Manually Tune the Yaw.\u201d\nSubsequently, the drone began rotating continuously without any Yaw input, and the Yaw control was unresponsive.\nEven after switching from Autotune to Althold mode, the vigorous rotation continued.\nI managed to land the drone manually, thus preventing a crash.\nConfiguration:\nFlight Controller: SIYI N7\nGNSS: SIYI M9N\nMotors: Hobbywing X6 Plus\nRadio & Telemetry: SIYI MK15\nBattery: 12S 30000 mAh LiPo (2x 6S in Series)\nLog File: You can access the log file from the flight here: Uncontrolled Yaw Log - 2024-12-13\nWhat could be the potential causes for the drone entering an uncontrolled yaw state during the YawD tuning?\nThank you for your help!",
+    "Symptom(s)": "Attitude, Tuning"
+  },
+  {
+    "case_id": "ardupilot:13462",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "quadplane improve yaw performance",
+    "Thread Link": "https://discuss.ardupilot.org/t/quadplane-improve-yaw-performance/13462",
+    "first_author_post": "Hey Guys,\nmy second quadplane had its qloiter maiden today. standart pids.\nEverything worked as expected, but the \u201cyaw\u201d performance is not good.\nits sluggy and the plane is not \u201cstiff\u201d enouth trying to stay at the right headding, so i tryed to raise the P values had 3 flights in the log, everytime i rased the value gets better. Any tips how to improve that more?\nThanks a lot! \nlog: https://www.dropbox.com/s/dovcjq57yadp8ft/2016-12-12%2010-49-08.bin?dl=1\ntomorrow i will try to do a transition",
+    "Symptom(s)": "Attitude, Tuning"
+  },
+  {
+    "case_id": "ardupilot:14407",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "error compass variance only external compass 1 enable",
+    "Thread Link": "https://discuss.ardupilot.org/t/error-compass-variance-only-external-compass-1-enable/14407",
+    "first_author_post": "Dear All,\nNeed a little help here. I don\u2019t understand why the error keep coming although only 1 compass is enable.\nPROBLEM:\n\nError Compass Variance always appear once take off even i only enable compass 1 (external compass)\n\nATTEMPT TO SOLVE (BUT NOT SUCCESSFULL)\n\nReflash the new firmware\nCompass recalibration (enable compass 1 as external compass only)\nChange another external compass and recalibrate.\n\nSETUP:\n\nQuadcopter X formation\nFC: Pixhawk\n\nI attached below the tlog files for you guys to investigate. Thank you in advance.\n2017-01-27 12-28-43.tlog (373.7 KB)",
+    "Symptom(s)": "EKF, Compass"
+  },
+  {
+    "case_id": "ardupilot:15075",
+    "source": "ardupilot",
+    "Thread Number": "7",
+    "Thread Title": "ekf2 imu gps optical flow flip flop continous after a crash",
+    "Thread Link": "https://discuss.ardupilot.org/t/ekf2-imu-gps-optical-flow-flip-flop-continous-after-a-crash/15075",
+    "first_author_post": "I keep getting this and not sure what to do. The pix hawk keeps spewing it out. both in APM planner and in dronekit-python.\nany thoughs?\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU0 is using GPS\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU0 is using GPS\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU0 is using GPS\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU0 is using GPS\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU0 is using GPS\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow\nEKF2 IMU0 is using GPS\nEKF2 IMU1 is using GPS\nEKF2 IMU0 is using optical flow\nEKF2 IMU1 is using optical flow",
+    "Symptom(s)": "EKF"
+  },
+  {
+    "case_id": "ardupilot:16301",
+    "source": "ardupilot",
+    "Thread Number": "91",
+    "Thread Title": "higher vibration levels in 3 5 rc3",
+    "Thread Link": "https://discuss.ardupilot.org/t/higher-vibration-levels-in-3-5-rc3/16301",
+    "first_author_post": "I release to beta 3.5 rc3 few days ago my pixracer and find that vibrations go higher, I try roll autotune in poshold (awesome)  all go nice and fast but higher vibrations symphtoms continue there; I\u2019m going to try to return to 3.4.4 and try again.\nI share a log with 3.4.4 fw, one with 3.5 rc3, and 3.5rc3 roll autotune one.\n\nb364fdf554275921a1a97149d3d04ce40a7122ee.jpg1920\u00d71080 295 KB\n\n\n\n\nDropbox\n\n\n\nDropbox - Link not found\nDropbox is a free service that lets you bring your photos, docs, and videos anywhere and share them easily. Never email yourself a file again!\n\n\n\n\n\n\n\n\n\nDropbox\n\n\n\nDropbox - Link not found\nDropbox is a free service that lets you bring your photos, docs, and videos anywhere and share them easily. Never email yourself a file again!\n\n\n\n\n\n\n\n\n\nDropbox\n\n\n\nDropbox - Link not found\nDropbox is a free service that lets you bring your photos, docs, and videos anywhere and share them easily. Never email yourself a file again!",
+    "Symptom(s)": "Vibration-Accel"
+  },
+  {
+    "case_id": "ardupilot:16330",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "3 4 6 hexa lost motors output 5 6 and crash",
+    "Thread Link": "https://discuss.ardupilot.org/t/3-4-6-hexa-lost-motors-output-5-6-and-crash/16330",
+    "first_author_post": "Hi ,\nI was testing a  Pixhaw replacement and flew around 20 minutes .\nI noticed that motor 3 (output 6) often had a difficult start .\nVery difficult it could be an Esc issue since with the previous Pixhawk I flew for a couple of hours without any problem and never had that start up issue on motor 3.\nAfter the compass calibration because  a different GPS I made a small test flight .\nCompass was good, no EKF errors , loiter and heading were fine.\nI tried to start Autotune but no reactions , I receive a voice  message on my Taranis since I use Frisky mavlink on it but could not understand the meaning apart \u201cwaiting for\u2026\u201d.\nI aborted Autotune since it doesn not seems to start (since 3.4.6 is always like this )\nAfter a while I return close to the take off zone and suddenly  motor 3 lost speed and stopped  and after some  seconds also motor 6 did the same , trying to control  the copter and keep it level I switch to Alt Hold and with some lucky I was able to stop on a branch tree without any damage.\nI suspect it is a defect on the Pixhawk even if during Mission Planner Motor Test , motors behavior is perfect.\n2017-04-07 16-04-37.bin.zip (1.2 MB)",
+    "Symptom(s)": "Tuning"
+  },
+  {
+    "case_id": "ardupilot:16446",
+    "source": "ardupilot",
+    "Thread Number": "62",
+    "Thread Title": "lot of bad gyro health messages",
+    "Thread Link": "https://discuss.ardupilot.org/t/lot-of-bad-gyro-health-messages/16446",
+    "first_author_post": "Hello everyone!\nI wanted to make a test flight today but got numerous Bad Gyro Health messages. I rebooted but still got those messages. I\u2019m on v3.5RC1. If I look in the logs graph, I can see some holes like if the telemetry signal has been cut (?). Here is a printscreen of the graph and a picture of the messages I received on my Taranis (Bad Gyro Health, Bad Health, Health,\u2026). Does anyone have an idea of the source of the issue?\n\nBadGyro.JPG1592\u00d7855 189 KB\n\n\nIMG_1297.JPG2016\u00d71500 551 KB\n\n2017-04-10 17-48-37.log (2.6 MB)",
+    "Symptom(s)": "Gyroscope"
+  },
+  {
+    "case_id": "ardupilot:17262",
+    "source": "ardupilot",
+    "Thread Number": "20",
+    "Thread Title": "strange battery voltage",
+    "Thread Link": "https://discuss.ardupilot.org/t/strange-battery-voltage/17262",
+    "first_author_post": "Hi,\nI dont know what is going on but my battery monitor shows strange values during flight. As you can see on pictures its jumping rom 12V to 3V. I also get many errors like flight mode 15, radio-2, radio-0, radio-1 err failsafe, ekf-check-2, etc.\nAlso tried different battery but no difference, measured them on multimeter and they are fine.\nPlease help\u2026\n\nbattery.JPG1497\u00d7385 56.9 KB\n\nbattery2.JPG1626\u00d7461 69.6 KB",
+    "Symptom(s)": "Power, EKF"
+  },
+  {
+    "case_id": "ardupilot:17755",
+    "source": "ardupilot",
+    "Thread Number": "30",
+    "Thread Title": "drone reach extreme angles 114 in brake situations",
+    "Thread Link": "https://discuss.ardupilot.org/t/drone-reach-extreme-angles-114-in-brake-situations/17755",
+    "first_author_post": "Hey,\nWhile testing my drone limits with 3 blades I was experiencing extreme braking maneuvers,\nthe drone goes 114\u00b0 while the ANGLE_MAX = 4500, which mean it way over the limit.\nAs you can see in the picture below, the ATT.DesRoll is doing good with \u00b145\u00b0 but the Roll itself goes all the way to that dangerous angle.\n\nCapture.PNG987\u00d7398 7.7 KB\n\nit\u2019s happen in AltHold & PosHold (Where braking happen), in Stabilize it\u2019s all good.\nIn pitch axis the drone reach extreme braking angles as well\u2026\nThings i\u2019ve tried :\n\n\nReducing ANGLE_MAX to 3000 (from 4500),  just the same, DesRoll = \u00b130 but the Roll goes way over than that.\n\n\nReducing  ATC_ACCEL_R_MAX to 25k ( it was around 45k ) -> i\u2019m not satisfied with this,it helped just a little bit and\nthe drone felt like there is a delay when I moving the Roll stick.\n\n\nReducing  PHLD_Brake to 5 (from 8), just to check if it helps, but nothing, exactly the same.\n\n\nAfter all this I tried to re auto-tune the Roll axis, after the autotune it seems like it helped, but I flew it for just few minutes.\nToday I tried again and all back to the same extreme braking maneuvers.\nThe drone using KDE 4213XF motors (quad) with 50A hobbywing ESCs.\nParamlist after Roll autotune - 3 Blades.param (10.2 KB)\nLast flight log  - https://drive.google.com/open?id=0B6jjY0zzAT9ZWkNsQ0U3aGRvUEk   (couldn\u2019t upload here cause it was too big)\nIf you have any idea that can help me it will be great.\nThank you in advnace,\nLiad",
+    "Symptom(s)": "Attitude"
+  },
+  {
+    "case_id": "ardupilot:18167",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "weird loss of roll control in fbwa then rtl got away from home",
+    "Thread Link": "https://discuss.ardupilot.org/t/weird-loss-of-roll-control-in-fbwa-then-rtl-got-away-from-home/18167",
+    "first_author_post": "Hello to all,\nI would appreciate your help with this weird crash we had with a Bormatec Maja plane with arduplane 3.7.1 in a Pixhawk.\nWe checked everything before take off, and launched the plane in FbwA. The aileron control did nothing and plane flew in a very large radius circle and we couldn\u2019t change cruise. Then we switched to RTL, the plane gained altitute as expected but it flew away from home, still in the same large radius circle. In RTL mode, however, a slight movement of the roll joystick produced a sharp turn, like a very sensitive \u201cnudge\u201d. Throttle control was also weird, with constant changes of throtle, it finally crashed.\nLooking at the logs, it seems that navROLL in telemetry logs and desROLL in datasflash roll are always  zero (exact zero), even when trying desesperately to steer the plane in FbwA. After the crash, the ailerons moved ok with the transmitter joystick in manual mode, but did not move at all in FbwA.\nAny help to understand what happened will be very much appreciated. We have tried to fly this plane three times, everytime it crashed in a new, unexpected and weird way, I don\u2019t mind the crashes, but I would like to learn why!!!\nThank you very much in advance,\nAdolfo.\npar\u00e1metros maja despu\u00e9s estrellamiento no giraba.param (11.3 KB)\nhttps://www.dropbox.com/s/mdh41p3xrxyh0vz/maja%204jun2017%20no%20giraba.BIN?dl=02017-06-04 20-14-44 estrellamiento no giraba.tlog (813.2 KB)",
+    "Symptom(s)": "Attitude, Navigation"
+  },
+  {
+    "case_id": "ardupilot:18553",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "solved copter 3 5 0 rc8 ekf failsafe caused by sf11 c on i2c",
+    "Thread Link": "https://discuss.ardupilot.org/t/solved-copter-3-5-0-rc8-ekf-failsafe-caused-by-sf11-c-on-i2c/18553",
+    "first_author_post": "I\u2019ve just upgraded my X8 to Copter 3.5 RC8.\nThe first flight was uneventful, just a bit of additional Alt-hold oscilation, however the second flight triggered an EKF failsafe, and by the looks of it all the devices connected via i2c stopped providing data.\nOn i2c I have connected Optical Flow, Lightware SF11/C, Compass and LED.\n(previously, SF11/C was connected via serial, but I wanted to free up the serial port for a 2nd GPS)\nI\u2019ve checked the wiring and nothing seems to have come loose.\nI\u2019m thinking either I\u2019ve overloaded the 5v supply on the i2c port (although all these devices together use <500mA)\u2026 or maybe there\u2019s a problem with running Lightware devices on i2c.\nOn a separate note, I Optical Flow doesn\u2019t seem to stay enabled after power cycling some times. (I had double checked it was enabled before this flight, but the log shows it was disabled again).\n2017-06-18 14-12-06.bin (1.5 MB)\nJustin",
+    "Symptom(s)": "EKF, Linear motion"
+  },
+  {
+    "case_id": "ardupilot:18963",
+    "source": "ardupilot",
+    "Thread Number": "82",
+    "Thread Title": "gps stop working",
+    "Thread Link": "https://discuss.ardupilot.org/t/gps-stop-working/18963",
+    "first_author_post": "I have for some days tested Copter 3.5.0-rc9 with following problem.\nWhen I loaded ver 3.5 into Pixhawk is\u2019t working fine, Load done, calibrating done\nNext day I do autotune, well done no problems and a short test fly. No problem so far.\nThe I restart pixhawk, no GPS signal for next 1 hour, tried several thing, new GPS, same problem. The drone was put away for next day.\nNext day I  start the pixhawk fine GPS signal. Hmmmmmm\u2026 After 10 min no GPS signal and for rest of the day.\nToday I got the pixhawk out again, this was staying in 15 deg temp. Outdor temp was 20 deg. Now I restarted every 5 min. After 25 min no GPS signal, cont restart next 30 min, same problem. Hmmmm\u2026\nReloaded without restart, version 3.4.6, restart Pixhawk, wupti GPS was bak, and I have now tested for 2 hour and it\u2019s starting every time\u2026\nPixhawk is ver 1\nLook like there timing problem in 3.5, when Pixhawk got some temperature\u2026",
+    "Symptom(s)": "GPS"
+  },
+  {
+    "case_id": "ardupilot:23691",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "apm 2 5 auto mode issues compass related",
+    "Thread Link": "https://discuss.ardupilot.org/t/apm-2-5-auto-mode-issues-compass-related/23691",
+    "first_author_post": "Hello everyone\ndrone logs-20171204T102823Z-001.zip (229.8 KB)\nI have build a APM 2.5 quad copter so that i can do AUTO missions. But for some reason it completely does not listen to my mission and just randomly starts flying to somewhere. Even when i run the same mission twice it will fly the one time a different direction than the other time. I have uploaded 1 log file but i am not 100% sure this is the right one. If this is the wrong one please tell me and i will send another one that hopefully is correct. I have also a video of it flying and crashing so if this is of any use i can upload it.\nMaybe you can see in the log that GPS and compass signal is lost at the end of the log. This is then because the compass and GPS wires where ripped right out when the crash happend.\nI have also notices that when reviewing the red line in mission planner (the current heading line) it is completely off. So maybe this is the problem? I have calibrated the compass multiple times and i have set the correct orientation. It is a external compass GPS module.\nHope you guys can help\nGreetings\nSieuwe",
+    "Symptom(s)": "Navigation"
+  },
+  {
+    "case_id": "ardupilot:23752",
+    "source": "ardupilot",
+    "Thread Number": "10",
+    "Thread Title": "drone spins when it takes off on stabilize mode",
+    "Thread Link": "https://discuss.ardupilot.org/t/drone-spins-when-it-takes-off-on-stabilize-mode/23752",
+    "first_author_post": "Hi guys.\nToday, I did hovering test with my quad copter drone that was made by pixhawk and I used the open source.( ardupilot )\nBut, I\u2019ve got some problem. This is the video link that I tested the hovering test.( https://www.youtube.com/watch?v=_aG2BmabWK0&feature=youtu.be ). The problem was that my drone was spining as soon as taking off.\nThese are some information about my quad copter drone.\n\nFC - Pixhawk.\nSource - ardupilot.\n\nI tested the two version ( V3.5.4 / AC3.4.4 ).\n\n\nMotor - MT 2216 / ESC - XROTOR 30A.\nFligh mode - Stabilize.\nPlease, let me know if you have some way to fix my problem.\nHave a good day~~!",
+    "Symptom(s)": "Attitude"
+  },
+  {
+    "case_id": "ardupilot:25581",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "sudden altitude discrepency",
+    "Thread Link": "https://discuss.ardupilot.org/t/sudden-altitude-discrepency/25581",
+    "first_author_post": "Hi guys, I\u2019m a new member here and new to flying drones. I\u2019ve just built a hexacopter and twice now while flying it it has suddenly become very difficult to control and felt like I was fighting with it as if it was trying to do one thing and I was trying to do something else. I enjoy learning and figuring these things out for myself but I\u2019m having some difficulty with this one.\nIn looking at the logs there is one thing that is jumping out, a sudden discrepancy in altitude between the barometer, GPS, and something called POS.Alt that corresponds with the moment I began struggling to control it.\nI don\u2019t know what that is and cannot find a complete list of abbreviations used in the logs. The wiki is organized alphabetically and stops at PM.\nHere\u2019s a screenshot of the 3 graphed in the logs:",
+    "Symptom(s)": "Altitude data"
+  },
+  {
+    "case_id": "ardupilot:26076",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "copter roll and pitch affecting yaw in stabilize",
+    "Thread Link": "https://discuss.ardupilot.org/t/copter-roll-and-pitch-affecting-yaw-in-stabilize/26076",
+    "first_author_post": "On an 6 kilograms octa-quad in Copter 3.5 we are having an issue with axes affecting each other.\nSending wide changes to roll and pitch simultaneously throws off the yaw axis by 20\u00ba to 30\u00ba, which goes back to its original position after 2 or 3 seconds of releasing commands.\nAll sensors were calibrated (IMU, compass, radio, ESCs) and PIDs were successfully set using autotune.\nAny idea of what might be causing the issue ?",
+    "Symptom(s)": "Attitude"
+  },
+  {
+    "case_id": "ardupilot:28945",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "pitch ringing on takeoff",
+    "Thread Link": "https://discuss.ardupilot.org/t/pitch-ringing-on-takeoff/28945",
+    "first_author_post": "I\u2019m new to Arduplane, running 3.8.5 on an mRo x2.1 (Pixhawk compatible) in my Team-Legit FOHDY 40\" wing. I ran autotune and she flies nicely except for a pitch ringing (damped oscillation) on takeoff (hand launched) in FBWA. Autotune set  PTCH2SRV_P to 1.05, but I reduced this to 0.9 hoping this would prevent the ringing, but it didn\u2019t. See attached graph - CTUN.NavPitch (blue trace) is 12 degrees. CTUN.Pitch (red) oscillates with a period of about 0.25s. As soon as I switch to manual mode at the end of the graph this oscillation stops.\nI notice that PIDP.D (purple) is very active - does this look like D-Term oscillation? Parameter file attached. (I tried to attach the log file but it bombed out).\nThanks for the help!\nAndrew\n\nTakeoffPIDs.png1313\u00d7617 15.7 KB\n\nFohdyAP011.param (14.3 KB)",
+    "Symptom(s)": "Attitude, Tuning"
+  },
+  {
+    "case_id": "ardupilot:47436",
+    "source": "ardupilot",
+    "Thread Number": "70",
+    "Thread Title": "always bad autotune copter 3 6 10",
+    "Thread Link": "https://discuss.ardupilot.org/t/always-bad-autotune-copter-3-6-10/47436",
+    "first_author_post": "hi everyone\n@Leonardthall\nreally stocked with copter 3.6.10 autotune i was able to autotune my aircrafts without any problem in copter 3.6.9 but with this version i always have oscillates after autotune .\nbecause of too many problem and modification i was did a full parameters wipe and configure this hexacopter from over\ni did everything in tuning doc step by step\nhttp://ardupilot.org/copter/docs/tuning-process-instructions.html\nmy copter was flies ok after tuning-process-instructions without any oscillates\nbut after autotune i have heavy oscillates in loiter, althold, stabilize\nnote : i didnt change input shaping parameters because i dont know that i must reduce these values or directly change input shaping parameters ?\n\nATC_ANG_PIT_P\nATC_ANG_RLL_P\nATC_ANG_YAW_P\nATC_RAT_YAW_P\nATC_RAT_YAW_I\n\n\nUntitled111.png958\u00d7537 53.7 KB\n\nlog file\nthank you very much",
+    "Symptom(s)": "Attitude, Tuning"
+  },
+  {
+    "case_id": "ardupilot:48182",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "unresponsive throttle in loiter",
+    "Thread Link": "https://discuss.ardupilot.org/t/unresponsive-throttle-in-loiter/48182",
+    "first_author_post": "Hi\nHere is the problem I face in Loiter mode:\nOccasionally the copter becomes unresponsive to the throttle input and I can hear the motors pulsing every few seconds while keeping the altitude which sounds really irritating and it feels as if it is going to crash immediately!!!\n00000171.BIN (653.9 KB)\nDo you have any idea how I can solve this?\nBy the term unresponsive, I mean the copter does not respond linearly to the throttle input.\nSome times it drops sharply even when I pull the throttle stick fully upward\u2026",
+    "Symptom(s)": "CTUN, Linear motion"
+  },
+  {
+    "case_id": "ardupilot:55974",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "arduplane 4 0 5 cube orange loiter mode went into a toilet bowl",
+    "Thread Link": "https://discuss.ardupilot.org/t/arduplane-4-0-5-cube-orange-loiter-mode-went-into-a-toilet-bowl/55974",
+    "first_author_post": "Hello all,\nI have the cube orange set up on an edge540 aerobatic airplane. When I put it in loiter mode it started to circle but it then got stuck in this toilet bowl then came out for some reason. I have WP_Loiter_Rad = 125. In the image below loiter mode starts in the transition from orange to yellow. See the image below.",
+    "Symptom(s)": "Navigation"
+  },
+  {
+    "case_id": "ardupilot:69636",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "sudden crash in guided mode 4 0 3 with log and video",
+    "Thread Link": "https://discuss.ardupilot.org/t/sudden-crash-in-guided-mode-4-0-3-with-log-and-video/69636",
+    "first_author_post": "Hi ArduPilot community,\nAppreciate the work done on the software over the years that\u2019s made our project possible. For a University team project, we have designed and created a 3D printed seed planting drone with a web application for control.\nAfter troubles with heavily unstable flight and motor inconsistencies due to a heavy drone and small props, recalibrating the motors and tuning the parameters as per the tuning guide helped get the drone into the air with steady flight. We have now moved onto controlling the drone with a dronekit python script, started from the web application. The flight was progressing well before it suddenly fell from the air and crashed breaking the frame.\nFirmware: 4.0.3\nWeight: ~1.7kg\nBattery: 5S 5000mAh\nFC: Navio2\nProps: 7 inch\nMotors: 1200kV\nESCs: 40A Turnigy\nI have attempted to analyse the logs but due to inexperience in reading them, I am struggling to pinpoint the issue. The battery was sufficiently charged and going by the video, nothing was caught in the props. Did a motor fail? Or sensors? A link to the video of the crash and the .bin file:\nhttps://drive.google.com/drive/folders/14Diew4I-S597i-0v98C5jtZNtRpcuB-7?usp=sharing\nWould someone of more experience be able to assist please? Thank you.\nBonus question: We are not able to use the TFMiniPlus LiDAR due to it causing intermittent spikes into the thousands of altitude as soon as it is plugged into the i2c port. Resulting in bad barometer health warnings. Emlid has said they are not aware of the issue, I wonder if anyone has experienced this problem?",
+    "Symptom(s)": "Linear motion, Distance measure"
+  },
+  {
+    "case_id": "ardupilot:76906",
+    "source": "ardupilot",
+    "Thread Number": "44",
+    "Thread Title": "flap trims reset to 1000 on boot why",
+    "Thread Link": "https://discuss.ardupilot.org/t/flap-trims-reset-to-1000-on-boot-why/76906",
+    "first_author_post": "My coax built with PixRacer resets SERVO1_TRIM and SERVO2_TRIM to 1000 each time it boots, whatever the previous values are. For this reason I cannot really take off without aggressive counter-action, as the flaps tell the machine to pitch the hell forward and roll the hell to the left.\nNote that when it is finally airborne, it catches the control. However, I manage to take off on maybe 25% of occasions, otherwise it crashes and breaks random parts.\nAnother coax machine, built with Pixhawk, does not have this issue: SERVO1_TRIM and SERVO2_TRIM remain 1500, and it starts as expected. Neither have I seen any problems with a decade-old APM 2.6.\nSo what may be the configuration culprit I am missing?",
+    "Symptom(s)": "Attitude"
+  },
+  {
+    "case_id": "ardupilot:7733",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "losing altitude cant give enough throttle",
+    "Thread Link": "https://discuss.ardupilot.org/t/losing-altitude-cant-give-enough-throttle/7733",
+    "first_author_post": "Iris+ brand new out of the box.  Firmware is 3.2.1 (downgraded during troubleshooting).\nIve got about 50 hours on a previous one and have some pretty good experience with the Iris+.  My last one had a 4in1 power problem failure and it was cheaper / easier to just buy another than to replace it - plus now I have spare parts.\nSeems that after 4-6 minutes of flying perfectly the copter loses altitude and eventually crash lands.  This last test I flew in Loiter mode for a few minutes and then when noticing it losing altitude I switched over into Stablize and still couldn\u2019t give it enough throttle to keep it up.\nTrying to figure out if I have a motor that is bad and therefore its compensating to stay level \u2026 I can\u2019t really figure it out after review this log for hours.  Hoping an expert can review.\nI believe around the 178,000 mark in the logs is where the problem begins.  You can see the switch to Stablize after the problem began (noticing it couldnt stay afloat any longer).\n[attachment=0]2016-02-27_1128.png[/attachment]\nI am hoping someone can review logs and point me in the right direction.  After about 15 flights I keep running into this problem a few minutes in and don\u2019t feel safe flying it anymore until I can determine the problem.  I am guessing its either a bad motor or cold solder joint but haven\u2019t found any physical signs of it.\nLog download:  https://drive.google.com/file/d/0B1TNiat_6ssYakh3QmN4eXY2Y2M/view?usp=sharing\nAfter it gracefully landed in some bushes it never detected a crash - because it landed so softly this time.  The motors were still trying to spin so logging / sensors / etc show unrelated info after that.",
+    "Symptom(s)": "CTUN, Linear motion"
+  },
+  {
+    "case_id": "ardupilot:78916",
+    "source": "ardupilot",
+    "Thread Number": "84",
+    "Thread Title": "is it possible to autotune a coaxcopter",
+    "Thread Link": "https://discuss.ardupilot.org/t/is-it-possible-to-autotune-a-coaxcopter/78916",
+    "first_author_post": "I am having a lot of fun and pain with my fifth build of a CoaxCopter.\n\ncoax1875\u00d72109 249 KB\n\nThe philosophy of the build is to aim at the lightest possible vehicle, assuming it is (a) ducted, (b) FPV-capable and (c) works with 5\" props. This means that the mass of motors, propellers and ESCs is not negligibly small, hence the whole vehicle is bound to have a high center of gravity - in fact, the higher the better, to have enough pitch/roll control authority of the flaps.\nIn turn, this means that the vehicle is much more like an inverted pendulum. As a result, too small P term in PIDs results in not just a sluggish copter like it is with quads, but in dangerous oscillations. These can be self-accelerating if P is much too small - I had a couple of violent crashes - or fading in hover, but getting back as soon as I try to get some non-zero speed.\nWhen speaking of \u201ctoo small\u201d, I mean ATC_RAT_PIT_P = 0.2 is way too small. Seriously. My quads of same, smaller and larger sizes all have smaller (some much smaller) values.\nGiven all that, is it ever possible to use the standard AutoTune procedures to obtain some decent tuning?\nI mean, it is possible to invoke: today I have finally managed to invoke AutoTune, and it did two twitches, after which I had to cope with some 1 m/s wind, failed to gain pitch authority to get some positive speed, ran into a protective net over a football field and melted one of my propellers. The logs showed that the second twitch is commented by \u201cfailed to level, please tune manually\u201d, then it attempted to have a third one but was interrupted by me. However, I don\u2019t know if it is just \u201cmultiply your PIDs by 1.5 then go back and try\u201d or a sign that AutoTune shall not be used at all with a frame like this.",
+    "Symptom(s)": "Attitude, Tuning"
+  },
+  {
+    "case_id": "ardupilot:85755",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "450 flybar helicopter not holding position also toilet bowling 4 1 5",
+    "Thread Link": "https://discuss.ardupilot.org/t/450-flybar-helicopter-not-holding-position-also-toilet-bowling-4-1-5/85755",
+    "first_author_post": "Hello its been moths since i am trying to get this heli to fly properly its flys ok in stablize mode but does not seems to hold pos in loiter mode and starts toilet bowling i calibrated compass multiple times and gps seems to fine i used this this exact same hardware on my other quad worked flawlessly everytime but not getting lucky in this case anymore i will post my bin files in a bit\n2022-05-18 18-54-00.log.param (18.3 KB)",
+    "Symptom(s)": "local position, Navigation"
+  },
+  {
+    "case_id": "ardupilot:991",
+    "source": "ardupilot",
+    "Thread Number": "1",
+    "Thread Title": "apm 2 6 quad crash when rtl invoked",
+    "Thread Link": "https://discuss.ardupilot.org/t/apm-2-6-quad-crash-when-rtl-invoked/991",
+    "first_author_post": "This is a new problem for me.  I\u2019ve built several Quads and hex\u2019s using APMs with very few issues and nothing like this.  Testing a new build with a Steadidrone QU4D airframe.  Flies perfect in loiter, alt hold, and manual.  I invoked an RTL and it turned into a ball and fell out of the sky.  Luckily the snow is deep and fluffy so it cushioned the fall.  As it went down I switched back to stabilize and it actually leveled itself and started to fly out of the snow at which point the battery fell off and unplugged.\nAPM 2.6 (genuine 3DR)\n3DR GPS/compass\n3DR telem radio\n3DR power module\nIn the log just after time stamp 1600, RTL is invoked and I can see the commanded pitch and roll strongly diverging from actual pitch and roll which says to me mechanical failure, but all motors work, ESCs good and the props were tight.  HDOP is good, so I think this was a NAV PID or similar issue rather than loss of GPS position data.  This is about as deep as my log analysis knowledge goes.  Any help appreciated.  Thanks!",
+    "Symptom(s)": "Attitude"
+  },
+  {
+    "case_id": "px4:10331",
+    "source": "px4",
+    "Thread Number": "1",
+    "Thread Title": "reverse gyro behavior in stabilize mode ails and elev go wrong way",
+    "Thread Link": "https://discuss.px4.io/t/reverse-gyro-behavior-in-stabilize-mode-ails-and-elev-go-wrong-way/10331",
+    "Symptom(s)": "Attitude, RC-in-out",
+    "first_author_post": "setup:\npx4 1.8.2 stable\nQGC 3.5.0\npixhack v5 installed 180deg yaw\ngps installed 180deg yaw\nnormal plane AETR\nqgroundcontrol sensors calibrated at 180yaw rotation.\nartificial horizon shows correctly.\nno mixing of AETR channels in radio.\n.\nmanual mode works fine.\nstabilize mode\" rc inputs correct movement, but gyro for ailerons and elevator go wrong way.\n.\ncrashed with tell-tale invert-and-dive as soon as stabilize mode (from manual mode) activated. my fault - forgot to check stab mode operation before flight.\n.\nprevious day: had same behavior but caught it before flight. tried reversing servos in radio - no effect. changed rotation of FC in QGC settings and disabled mag0(or mag1?) because of conflicting mag messages. flew correctly, but replay showed plane suddenly switching orientation after takeoff and flying in reverse. So i recalibrated with correct FC orientation (180deg yaw) and messages went away. got distracted and forgot to check gyro operation before next day\u2019s flight.\n.\nwhy is the calibration not setting this up correctly? what is the fix?\n.\nbtw, the 3d flight recreation tool on the flight log page shows my aileron/elevator stick going the wrong way."
+  },
+  {
+    "case_id": "px4:10991",
+    "source": "px4",
+    "Thread Number": "2",
+    "Thread Title": "plane flyaway recovery rtl loiter then flew away",
+    "Thread Link": "https://discuss.px4.io/t/plane-flyaway-recovery-rtl-loiter-then-flew-away/10991",
+    "Symptom(s)": "Navigation, Altitude data",
+    "first_author_post": "What happened?\nWhy did this plane just head away after RCloss-failsafe=RTL-loiter-(land?)? it just headed away and climbed aggressively. i >thought< that the geofence turned it around and brought it back into range for RC reconnect, but the flight log shows that wasn\u2019t the case - which means geofence would not have prevented a flyaway if the RC was out of range or inoperable. i finally got the RC to reconnect (apparently from viewing flight log) and, it appears, that i switched to \u201cmission\u201d on the RC xmitter that caused a turn around and return.\nmy intent was for the plane to rtl, loiter, then auto land.\nAny help is appreciated.\nFlight log\n.\nedit: observation: The GF_ACTION was set to Return. The plane was in Return Mode when it crossed the fence. Hence, no effect on the plane as it continued in Return mode in the wrong direction. It wasn\u2019t until a mode switch to \u201cmission\u201d (from RC xmitter switch) toggled the mode that the plane was able to be recovered. This is certainly problematic, as geofence RTL should be an absolute failsafe to prevent flyaways. until then, i may consider changing the GF_ACTION to \u201chold\u201d (\u201cmission\u201d is not available), but that is worriesome in the case of the RC xmitter dying and the plane running out of battery/gas in a hold.\n\u2026AND\u2026it is interesting that the toggle to \u201cmission\u201d mode recovered it, THEN the mode was toggled to RTL mode (RC xmitter?) and the return is returning to the correct home.\n.\nit almost looks like the plane headed for the last incomplete waypoint in the mission, after the RTL loiter, but was locked into a heading hold and could not turn when it arrived. somehow it resorted to climbing like an angel to try and resolve."
+  },
+  {
+    "case_id": "px4:14102",
+    "source": "px4",
+    "Thread Number": "3",
+    "Thread Title": "first flight thrust pulsing no way to fly down",
+    "Thread Link": "https://discuss.px4.io/t/first-flight-thrust-pulsing-no-way-to-fly-down/14102",
+    "Symptom(s)": "Altitude data, CTUN",
+    "first_author_post": "I\u2019ve built a multicopter based on F450 frame with pixhawk4 and this is my first flight:\nhttps://review.px4.io/plot_app?log=c86d7444-5d4e-4708-bdd5-9e89ad76be6b\nI have 2 problems I need help with. First one is the pulsing of thrust. I\u2019ve found a section in Flying 101 \u00b7 PX4 v1.9.0 User Guide that mentions it might be related to Land Detector configuration, however I have no idea what to change and how to safely test my changes afterwards.\nWhich leads me to the second problem - the drone only wants to fly up! How do I make it descend? I was able to \u201cland\u201d by a pure luck - when switching to Stabilized mode the motors went to minimum thrust so by switching back and forth I was able to land. I have FrSky Lite, mode 2, both stick autocenter by itself.\nI\u2019ve gone several time over the px4 and qgc docs now. From the beginner point of view, I would appreciate a more step by step approach that would lead me to the first fight."
+  },
+  {
+    "case_id": "px4:15259",
+    "source": "px4",
+    "Thread Number": "4",
+    "Thread Title": "Thrust Dropouts in Altitude mode after update to v1.10",
+    "Thread Link": "https://discuss.px4.io/t/thrust-dropouts-in-altitude-mode-after-update-to-v1-10/15259",
+    "Symptom(s)": "Altitude data",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:17492",
+    "source": "px4",
+    "Thread Number": "5",
+    "Thread Title": "holybro x500 crash due to high oscillations",
+    "Thread Link": "https://discuss.px4.io/t/holybro-x500-crash-due-to-high-oscillations/17492",
+    "Symptom(s)": "Attitude, Vibration-Accel",
+    "first_author_post": "Hello everybody,\nI am using Holybro X500 drone kit with pixhawk4 mini, I have flown for some times now and most of the time I experience heavy oscillations around the X axis, and high accelerations on Y axis, as seen in the LOG file.\nI thought it may be a lose battery but in the last flight i have tightened with zip ties to the frame. the frame and all of its components are very stiff, and the Pixhawk is connected via foam pads that come with the kit. no cables coming out of the Pixhawk are interfering its ability to move freely on the foams.\nI didn\u2019t modify anything else on the drone, perhaps the PID parameters are not good?\nI have also flew it with weight (300gram and 800gram) and the drone seemed to be very stable without any vibrations\nThe Crash log:\nhttps://logs.px4.io/plot_app?log=4b9775a3-ee4e-464e-bac7-6d831264b111\nA good fly log with 300 gram weight:\nhttps://logs.px4.io/plot_app?log=1989fab2-b98f-4711-92e3-56eee93dd3fa\nAny help would be very appreciated \nMax"
+  },
+  {
+    "case_id": "px4:20587",
+    "source": "px4",
+    "Thread Number": "6",
+    "Thread Title": "During throttle up, motor speed is dropping down after seconds of running",
+    "Thread Link": "http://discuss.px4.io/t/during-throttle-up-motor-speed-is-dropping-down-after-seconds-of-running/20587 ",
+    "Symptom(s)": "RC-in-out",
+    "first_author_post": "Hi. I\u2019'm new here and I would like to ask on my issue with my drone below. My drone type is quadrator. I\u2019m using PX4 version 5 for my Flight Controller and I\u2019m monitoring my Flight Log using Mission Planner. The issue is that, motors cannot maintain rotation at 1900-2000RPM range (ideal take off speed) during initial throttle up whereby after few seconds, motor 1, 2 and 3 RPM drop drastically more than 10% decrement. It was observed that after 7-8 seconds running time, motors are slowing down and not maintaining at desired speed. Motor 1: Speed reduction to 1622 from 1855 RPM (-12 %) Motor 2: Speed reduction to 1702 RPM from 1903 RPM (-10.56 %) Motor 3: Speed reduction to 1145 RPM from 1822 RPM (37.16 %) Motor 4: Speed maintains at 1944 RPM from 1944 RPM (by right, this condition should be the ideal case). I already checked on hardware and it seems that no issues at all , motor, ESC, FC, power distribution board etc. are ok based on the troubleshooting. I checked then on my Dataflash Log, I can see the signal from FC to ESC are not right. You can refer RCout parameter from my attachment for reference. I just want to ask here, what could be the potential problem related to this unbalance signal to the ESC? as I can feel that something is not right with the signal to all 4 motors. Hope all get my points .TQ in advance."
+  },
+  {
+    "case_id": "px4:20618",
+    "source": "px4",
+    "Thread Number": "7",
+    "Thread Title": "ekf2 tuning for mocap tracking",
+    "Thread Link": "https://discuss.px4.io/t/ekf2-tuning-for-mocap-tracking/20618",
+    "Symptom(s)": "local position, EKF",
+    "first_author_post": "I am trying to fly a quadcopter autonomously using MOCAP measurements. So far, it seems PX4 is receiving these measurements correctly. However, when I fly this manually in ALTITUDE HOLD mode (which works reliably since the Z local position tracks the Z MOCAP position well) the X and Y local position either drift or seem to lag behind the MOCAP measurements, as shown in the figures below.\nEKF2_Error_Plot_11024\u00d7768 105 KB EKF2_Error_Plot_21024\u00d7768 58.2 KB\nI am currently using EKF2 and the MOCAP measurements have a transmission rate of approximately 100 Hz. I\u2019ve tried tuning the EKF2 parameters and have had small improvements. I have also made the changes illustrated in the following link, which supposedly fix some syncing issues:\n\n\ngithub.com/StanfordASL/Firmware\n\n\n\n\n\n\n\n\ntimesync fix for vicon\n\n\n\n        committed 03:48AM - 07 Feb 19 UTC\n\n\n\n\n          ssingh19\n        \n\n\n\n+2\n-2\n\n\n\n\n\n\n\n\n\n\nCould someone suggest what I should do next to improve the EKF2 estimates tracking of the MOCAP measurements? I am also attaching a pdf showing the parameters I had in my last flight. Thank you in advance!\nparamsQC_MOCAP.pdf (49.3 KB)"
+  },
+  {
+    "case_id": "px4:21070",
+    "source": "px4",
+    "Thread Number": "8",
+    "Thread Title": "Drone Crashes",
+    "Thread Link": "https://discuss.px4.io/t/drone-crashes/21070",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "Hey folks, I recently build my first Pixhawk drone and got some problems with maiden flight. First of all my Setup: Tarrot 650 Sport frame, T-Motor MN3110 470KV Motors, Pixhawk 4 with GPS Module T-Motor 40amp. esc\u2019s, Fr-Sky RX8R pro reciever. I actually dont realy understand the log data\u2026 logs.px4.io Flight Review Okay and here Problem: The first flights I used stabalized mode. I armed the drone and everything worked fine. With increasing the throttle, the drone starts wiggling around, what as i know, is normal. At the point, where the drone should take off, it imediately falls over. The next few flights i used to give a bit more throttle but same probleme. The flight, from the log here was done witch a lot more Throttle than before and in manual mode. I also tried it in acro mode but similar problem. All the sensors are calibrated as it should be done in the official pixhawk manual. Would it be helpfull to upload a parameters file? I apologize for my language, as I don\u2019t speak English as my mother tongue. I realey hope someone can help me!"
+  },
+  {
+    "case_id": "px4:21129",
+    "source": "px4",
+    "Thread Number": "9",
+    "Thread Title": "unstable flight drone is leaping from side to side",
+    "Thread Link": "https://discuss.px4.io/t/unstable-flight-drone-is-leaping-from-side-to-side/21129",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "Hello,\nI had a strange flight where the drone was very unstable in air trying to balance and maintain its position by short roll and pitch movements, almost no wind. It is my first flight with this setup and I was wondering if someone  can take a look into the log before I am starting to replace dorne parts one by one.\nlog - https://logs.px4.io/plot_app?log=8dfa4940-16f4-4934-b91b-281926d05ce9\nS500\nPixhawk clone 2.4.8, m8n gps\nESC 40A\nT-motor 2216 with 1045 props\n5200maH 60C lipo"
+  },
+  {
+    "case_id": "px4:21402",
+    "source": "px4",
+    "Thread Number": "10",
+    "Thread Title": "Climbing during forward transition",
+    "Thread Link": "https://discuss.px4.io/t/climbing-during-forward-transition/21402",
+    "Symptom(s)": "Altitude data",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:22951",
+    "source": "px4",
+    "Thread Number": "11",
+    "Thread Title": "px4 vtol position control issue",
+    "Thread Link": "https://discuss.px4.io/t/px4-vtol-position-control-issue/22951",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "I made a VTOL with a holybro pixhawk and px4 and have tested firmwares 1.11.3 and 1.12.0 beta5 but the vtol hovers perfectly in altitude and stabilize mode but  wobbles out of control in Position mode. I have tried to fix the PID control but nothing works. The position mode crashes when hovering.\nVideo of the drone:"
+  },
+  {
+    "case_id": "px4:2353",
+    "source": "px4",
+    "Thread Number": "12",
+    "Thread Title": "Altitude Issue with PixRacer",
+    "Thread Link": "https://discuss.px4.io/t/altitude-issue-with-pixracer/2353",
+    "Symptom(s)": "Altitude data",
+    "first_author_post": "Hi Guys, Today I discovered the following: Weather was -15oC (5oF), wind was 30km/h, gust 39km/h, cold weather. The issue is that we are inside at 23oC and we go outside with the quad, temperature difference is for sure very high\u2026 REL-ALT is at 0m when I arm the vehicle, I fly it, land it, REL-ALT is now -4m. It does all sorts of issues like GEOFENCE and RTL are not working correctly, quad stays in the air because altitude is not good\u2026 If I land it on the first try (when REL-ALT is - 4m) I re-arm it, now altitude is good (0m) and id doesn\u2019t drift anymore\u2026 So I suspect that BAROMETER temperature is not implemented correctly with the PixRacer. As per MS5611 Barometer Datasheet we can read: FACTORY CALIBRATION Every module is individually factory calibrated at two temperatures and two pressures. As a result, 6 coefficients necessary to compensate for process variations and temperature variations are calculated and stored in the 128-bit PROM of each module. These bits (partitioned into 6 coefficients) must be read by the microcontroller software and used in the program converting D1 and D2 into compensated pressure and temperature values. Is this part Temperature compensated in the firmware? Regards, pturcotte"
+  },
+  {
+    "case_id": "px4:2354",
+    "source": "px4",
+    "Thread Number": "13",
+    "Thread Title": "excessive vibration during manual flight",
+    "Thread Link": "https://discuss.px4.io/t/excessive-vibration-during-manual-flight/2354",
+    "Symptom(s)": "Navigation, Altitude data",
+    "first_author_post": "Hi Guys,\nToday I got a scary moment after a Radius Geofence Violation.\nAfter going through it at relatively high velocity, it did an aggressive altitude fly away, I tried to change the flight mode (to get out of the RETURN MODE) but it was so far that it was lost totally !!!\nI had to trigger the EMERGENCY MOTOR STOP in flight, and release it after to avoid the crash, it somehow, got back on track, and got it back\u2026\nIs there something to do for that?  Instead of Return to Land on Geofence Violation would it be better to use Loiter instead?\nHere is the log:\nhttp://logs.uaventure.com/view/VBjoibgGRhStVgn6H7EhVf\nRegards,\npturcotte"
+  },
+  {
+    "case_id": "px4:25400",
+    "source": "px4",
+    "Thread Number": "14",
+    "Thread Title": "Failure with EKF at px4",
+    "Thread Link": "https://discuss.px4.io/t/failure-with-ekf-at-px4/25400",
+    "Symptom(s)": "",
+    "first_author_post": "Hello everyone! When I fly a hexacopter coaxial model with gazebo (see my previous topic) the terminal prints for me the next warnings, which I don\u2019t understand quite well. Some of you have the same trouble? As far as I know this failure is given by the sensors (and my personal thought is that my model is not relating well the sensors measurements with the six rotors [ I modified the Iris sdf ]). Some of you could help me?"
+  },
+  {
+    "case_id": "px4:25417",
+    "source": "px4",
+    "Thread Number": "15",
+    "Thread Title": "Sudden Jump in altitude mode",
+    "Thread Link": "https://discuss.px4.io/t/sudden-jump-in-altitude-mode/25417",
+    "Symptom(s)": "Altitude data",
+    "first_author_post": "We encountered a very severe problem in altitude flight mode. The flight controller we use is CUAV Nora. The last crash log is shown in the link below: https://review.px4.io/plot_app?log=6985b3fa-1073-4f05-9aa9-cceec1c503ab Also, this is our video for the crash: We first try to take off the drone and life the drone steadily. Then, after a few seconds, the drone suddenly goes up with a 100% throttle (as shown in the flight log). We observe the drone going up quickly and set the manual throttle to 0% (while the throttle in the flight log is still 100%). Finally, we kill the drone and cause the crash. We notice that in the local z plot, there is a short-range of z setpoint (~-3.8 m). We don\u2019t understand where does this setpoint comes from. We are pretty sure we have done the calibration step correclty. So, could someone provide an idea of why the sudden jump happens and also how does the setpoint come from (as shown in the local z plot)? Also, this link below is one of our normal tests just for reference: https://review.px4.io/plot_app?log=13f36905-54b6-486f-a950-510127ce0dca Thanks in adance."
+  },
+  {
+    "case_id": "px4:25467",
+    "source": "px4",
+    "Thread Number": "16",
+    "Thread Title": "How to reduce vibration of quadcopter",
+    "Thread Link": "https://discuss.px4.io/t/how-to-reduce-vibration-of-quadcopter/25467",
+    "Symptom(s)": "Vibration-Accel",
+    "first_author_post": "We have experience with some significant vibration of our customized quadcopter. Frame: DJI D330 Flight Controller: CUAV Nora This is the look of our drone: image520\u00d7520 38.5 KB image762\u00d7520 68.6 KB This is how to mount the flight controller: image1332\u00d71000 100 KB One of our flight test video, you can see the drone is shaking (very small shaking in propeller and arm): This is our flight review log: https://review.px4.io/plot_app?log=c2d92522-a8b6-4efe-b4ee-21f7601647fd Could someone provide any suggestions on how to reduce the vibration for the drone? Will changing the propeller size solve the problem, and also what causes this kind of vibration? Thanks in advance."
+  },
+  {
+    "case_id": "px4:27104",
+    "source": "px4",
+    "Thread Number": "17",
+    "Thread Title": "Land mode behavior",
+    "Thread Link": "https://discuss.px4.io/t/land-mode-behavior/27104",
+    "Symptom(s)": "Altitude data",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:27173",
+    "source": "px4",
+    "Thread Number": "18",
+    "Thread Title": "unstable motors output cube orange hexarotor x",
+    "Thread Link": "https://discuss.px4.io/t/unstable-motors-output-cube-orange-hexarotor-x/27173",
+    "Symptom(s)": "RC-in-out",
+    "first_author_post": "Hi, I\u2019m the beginner in the PX4.\nI use QGC Daily Version master:d31b58f3f 2022-04-22 06:01:09 +0000 to flash firmware PX4 Pro Stable v1.12.3 to my Cube Orange.\nI use my custom structure frame, 6xTmotor MN601-S KV170 with FOC ESC Alpha 60A HV 12S, Cube Orange with Here3, Skydroid H12 and 2x6S Battery 16000mAh.\nI set the position of sensors like this >\nEKF2_GPS_POS_Y = -0.205 m (205 mm from CG)\nEKF2_GPS_POS_Z = -0.190 m (190 mm from CG)\nEKF2_IMU_POS_Z = -0.15 m (150 mm from CG)\nsv1108\u00d71478 374 KB\nCalibrate all sensors and radio.\nSYS_AUTOSTART = 6001 (hexarotor x)\nPWM_MAIN_MIN = 1075 us\nMotors test and motor ordering is normal.\nI confuse the PWM_MAIN_OUT of this airframe default setting because it\u2019s 12345678 but I think it should be 123456.\nI armed in stabilized mode without props and tilt drone 60 degree, then some motors stop and some motor resumed spinning after the drone was placed. So I cannot find the solution to deal with it.\n(the method that i test from https://docs.px4.io/master/en/config_mc/pid_tuning_guide_multicopter_basic.html#preconditions)\nSo I decide to test with props on the ground as the videos and log files.\n\ndrive.google.com\n\n\n\n1.mp4\nGoogle Drive file.\n\n\n\n\n\nhttps://review.px4.io/plot_app?log=ad596ed7-e63a-4f54-abce-35b9bbe2e075\n\n\ndrive.google.com\n\n\n\n2.mp4\nGoogle Drive file.\n\n\n\n\n\nhttps://review.px4.io/plot_app?log=8ac96d50-454a-4791-a5d5-b09917bdae24\nI want to ask some question for the confirmation. Is the FOC ESC need to ESC PWM calibration in the QGC? (in the picture)\nimage705\u00d7161 11.8 KB\nPlease help how to fix this problem. Thank you for the attention."
+  },
+  {
+    "case_id": "px4:28215",
+    "source": "px4",
+    "Thread Number": "19",
+    "Thread Title": "Intermittent failures to switch to Position Control in 1.13.0",
+    "Thread Link": "https://discuss.px4.io/t/intermittent-failures-to-switch-to-position-control-in-1-13-0/28215",
+    "Symptom(s)": "",
+    "first_author_post": "After upgrading to 1.13.0, I\u2019m experiencing intermittent failures to switch to Position control mode while the MC is stationary on the ground before lift off. Sometimes, I am able to switch to Position control after waiting some time on the ground. Other times, I start flying in Altitude mode and then can switch to Position mode (which is anyway sometimes hit sometimes miss). Here is an example of PX4 complaining about valid position estimate (notice 3D DGPS fix with 14 dats in view): image980\u00d7299 57 KB Dmesg log is also not too informative: NuttShell (NSH) NuttX-10.2.0 nsh> INFO [vehicle_magnetometer] MAG switch from #0 \u2192 #1 WARN [ekf2] 1 - mag sensor ID changed 396825 \u2192 4395785 WARN [ekf2] 0 - mag sensor ID changed 396825 \u2192 4395785 INFO [gps] u-blox firmware version: HPG 1.13 INFO [gps] u-blox protocol version: 27.12 INFO [gps] u-blox module: ZED-F9P WARN [commander] Switching to Position is currently not available WARN [commander] Switching to Position is currently not available nsh>"
+  },
+  {
+    "case_id": "px4:2846",
+    "source": "px4",
+    "Thread Number": "20",
+    "Thread Title": "Enormous drift in LPE estimation with PX4Flow",
+    "Thread Link": "https://discuss.px4.io/t/enormous-drift-in-lpe-estimation-with-px4flow/2846",
+    "Symptom(s)": "local position",
+    "first_author_post": "Hello, I\u2019ve been working on a custom airframe (singlecopter) with the PX4. I\u2019ve achieved very good flight stability and good altitude hold. I\u2019m using a PixHawk (with px4fmu-v2_lpe). Currently, I\u2019m working on achieving position hold now, with the PX4Flow Optical Flow module. Previously, I had attained very good position hold with the same optical flow module on a quadcopter. However, since moving to the custom airframe, my LPOS.X and LPOS.Y estimates have been going haywire. I\u2019m running all my tests indoors, as it is the final objective. I\u2019ve tried various flow sensor orientations (with appropriate changes in the parameters), to no avail. I\u2019m using an MB1242 SONAR as my rangefinder, I\u2019ve made changes in the driver file to allow me to use it facing upwards. Can this be a reason for bad LPOS estimation? I\u2019ve also tried various surfaces in a attempt to get better position estimation, with no improvement in the results. Here\u2019s a log where I move the copter in an \u201cL\u201d in ALTHOLD mode - http://logs.uaventure.com/view/PzCrUU4EU3Z65ZJFfX6fLJ What can I do to improve my LPE estimation? Could this be a hardware issue? Thanks, Karthik"
+  },
+  {
+    "case_id": "px4:28496",
+    "source": "px4",
+    "Thread Number": "21",
+    "Thread Title": "Heavy Kopter sags with quick roll or pitch inputs on the remote control",
+    "Thread Link": "https://discuss.px4.io/t/heavy-kopter-sags-with-quick-roll-or-pitch-inputs-on-the-remote-control/28496 ",
+    "Symptom(s)": "Altitude data, Attitude, RC-in-out",
+    "first_author_post": "Hello, it is possible to make a copter fall down by quickly moving the roll/pitch lever on the remote control left and right. This behavior can be reliably reproduced again and again. The behavior can be evoked in Acro, Stabelise and in Simple Position Hold mode. Attached is a log file where the copter is brought to an extra crash at the end. It should be said that we have already tested many different MC_ / MCP_ tunings. We also tested different filter settings. In the log file attached here we use the default Gyro Filter Settings. The copter weighed 8.72 kg during the test flight. It has a propeller circle of 100cm and is operated with 17x5.8 propellers with 340kv motors at 6S. Oh, the system used here is a wooden twin of our commercial systems and is used for destructive test flying. We have noticed (log files) when the user moves the stick on the remote control (setpoint) faster than the system is able to follow, limited by the set rates. Then suddenly Estimatet Roll/Pitch becomes larger than Setpoint. When this happens, the system will immediately remove the thrust, even if the user increases the thrust on the throttle. We don\u2019t know if this is a bug or a security fix. However, the behavior makes it difficult to determine limit parameters when tuning. Log File: https://review.px4.io/plot_app?log=c1e9cf08-8ef6-4406-8aa7-e459df1a3156"
+  },
+  {
+    "case_id": "px4:2948",
+    "source": "px4",
+    "Thread Number": "22",
+    "Thread Title": "weather vane function not working standard vtol configuration",
+    "Thread Link": "https://discuss.px4.io/t/weather-vane-function-not-working-standard-vtol-configuration/2948",
+    "Symptom(s)": "Attitude, Navigation",
+    "first_author_post": "Dear passionated VTOL pilots,\nmy plane, which I posted fotos earlier, works fine now, also Auto-Mission. As long as my landing waypoints are directly into the wind. Problems start if my landing direction is sideways to the wind. The plane trys to keep it\u2019s heading, and doesn\u2019t weathervane, as I would like it to. Means the motors are fighting against the wind.\nAlso if I fly stabilized-mode, fly above my head, and push by hand on the tail slowly, the plane always tries to get back to the original heading.\nI tried to get weathervaning running by adjusting different value in:\nVT_WV_YAWR_SCL\nDefault is 0,15, I also tried 0, 0.5, 1.0. Couldn\u2019t notice any difference.\nDoes it have something to do with the waypoint types?\nIn my missions I use the waypoint types:\n\u201cVTOL takeoff and transition\u201d\n\u201cVTOL transition and land\u201d\nIn both there is defined a heading angle. Unfortunately I can\u2019t set it to \u201cfree moving\u201d. Or is there any hidden parameter?\nI\u2019m thankful for any advice.\nIn general: big thumbs up to the PX4 developpers! Amazing job you did!!\nThank you!\nBest regards,\nAndi"
+  },
+  {
+    "case_id": "px4:29976",
+    "source": "px4",
+    "Thread Number": "23",
+    "Thread Title": "Crash Log Analyze (Heavy Drone)",
+    "Thread Link": "https://discuss.px4.io/t/crash-log-analyze-heavy-drone/29976",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "Hi I just had the first flight of my heavy drone and it didn\u2019t end well. It is a heavy X8 drone with 8 U10 II and 30-10.5 prop with pixhawk cube orange before this, I had flown this drone with Ardupilot (It was OK). after some upgrades and modifications, I decided to go on with PX4 for easier development. I did several mistakes and the drone flow was only 6 seconds and oscillated around the roll axis and diverges and it flipped upside down. I didn\u2019t have enough time to react well since I didn\u2019t expect this I list my assumptions on my mistakes: 1- after frame modification, The drone was too light. I didn\u2019t install the dummy payload or anything else. so it was below 30 KG although it is designed for about 45 Kg. So not only it was too light, The CG was too up and making it more unstable. 2- Based on some past experience and advice over the internet and my own mistake I reduced the PID gains. almost to 0.3. (I think this is the killer) 3- I should have engaged the kill switch sooner. 4- I didn\u2019t set PWM_MAIN_MIN to a value that when I arm the vehicle, the motor starts rotating on min RC. 5- Motor Ramp up Throttling was too aggressive The flight condition was: RTK float active, Takeof with Position Flight Mode to about 3-4 meters. a roll oscillation started. first about 2-3 degrees, next 10 degrees next 30 deg, and \u2026 in diverged until flipping. before the first flight, I attached the drone to the ground and add about 70 percent throttle, and analyzed the log to make sure no bad vibration exist below cut off frequency First I wanted to share my bad day and bad experience with you guys so maybe it helps somebody out there. Now I want you guys that have much more experience please help me with the log. Did I do anything else wrong? do you think by just making the drone heavier and moving the CG down and resetting the PID, the problem would be solved? I appreciate your advice\u2026 First Real Flight and Crash Log: https://review.px4.io/plot_app?log=47ccc86f-be52-43ec-9bd0-d6a15eeb4026 Fixed to the ground throttle test to find the vibration and FFTs https://review.px4.io/plot_app?log=66d0ef8e-3e75-465c-964b-ff06491caad1 Have a Safe Flight"
+  },
+  {
+    "case_id": "px4:30173",
+    "source": "px4",
+    "Thread Number": "24",
+    "Thread Title": "Unintended mode change caused a crash",
+    "Thread Link": "https://discuss.px4.io/t/unintended-mode-change-caused-a-crash/30173",
+    "Symptom(s)": "manual control",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:30603",
+    "source": "px4",
+    "Thread Number": "25",
+    "Thread Title": "Fully discharged lipo battery",
+    "Thread Link": "https://discuss.px4.io/t/fully-discharged-lipo-battery/30603",
+    "Symptom(s)": "Power",
+    "first_author_post": "Hello guys! Two months ago I bought two (3s, 11.1 v) lipo batteries, and didn\u2019t use them for flights yet, I just used them for testing motors rotating direction. and I have made sure that the voltage is nominal (3.6-3.8v/cell). however, today I found that one of the batteries is fully discharged! even though I didn\u2019t use it since last charge check, but I left the battery connected to PRM module with open end. I don\u2019t think that this may cause the problem, but this is the only difference between the conditions I left the two batteries in! Also, I think that the battery is swollen a bit. can any one help me with the probable causes? I\u2019m still newbie. Update: I tried to charge then measure the voltage of the battery, I found out that two cells are charged (3.7), and one is damaged."
+  },
+  {
+    "case_id": "px4:31144",
+    "source": "px4",
+    "Thread Number": "26",
+    "Thread Title": "VTOL Crash; possible bad vibrations",
+    "Thread Link": "https://discuss.px4.io/t/vtol-crash-possible-bad-vibrations/31144",
+    "Symptom(s)": "Vibration-Accel, Attitude",
+    "first_author_post": "Hi, Had a crash last week and would appreciate some input. The firmware is almost stock, and previous flights were more successful, so I doubt it\u2019s because of it. What I noticed in this flight is higher vibrations than the last flight, all the way until it started misbehaving. Previously they would show on the log only when slowing down, and then it would go back to normal. There\u2019s also something weird going on with the yaw. I know such high vibrations aren\u2019t good, but couldn\u2019t see the until after the crash. Log: https://logs.px4.io/plot_app?log=f758b2cc-964f-43de-8edd-c123d9a967f7 Thanks"
+  },
+  {
+    "case_id": "px4:31345",
+    "source": "px4",
+    "Thread Number": "27",
+    "Thread Title": "High vibrations: PX4 v1.14.0 (beta) on Pixhawk Cube Orange Plus",
+    "Thread Link": "https://discuss.px4.io/t/high-vibrations-px4-v1-14-0-beta-on-pixhawk-cube-orange-plus/31345",
+    "Symptom(s)": "Vibration-Accel",
+    "first_author_post": "Hi. I\u2019ve recently bought cube orange plus. I have been experiencing high vibrations on my quadcopter. There is a new option of actuators controls in this firmware, I have followed the guide for the configuration of the motors on the quad too. The motors are responsive when I operate the sliders in the actuators setting option but when give the throttle from my transmitter there are high vibrations. I don\u2019t know where I am going wrong. If someone has any inputs it will be really helpful."
+  },
+  {
+    "case_id": "px4:31685",
+    "source": "px4",
+    "Thread Number": "28",
+    "Thread Title": "Sudden uncontrollable yaw rotation while hovering",
+    "Thread Link": "https://discuss.px4.io/t/sudden-uncontrollable-yaw-rotation-while-hovering/31685",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "Greetings, I am writing to seek assistance with a perplexing issue that occurred while flying my multirotor using PX4. Please accept my apologies if my writing appears awkward, as I am not a native English speaker. First, let me provide information about the hardware being used: Frame: X4 Quad Motor: Hobbywing X8 Propeller: 3090 FC: Pix32v6 Battery: 12cell After assembling the aircraft, it flew normally in Manual, Altitude, and Position flight modes, including at low speeds. The auto-tuning process was completed without any issues, and there seemed to be no problems while hovering. However, during the subsequent flight, the aircraft suddenly lost yaw control and crashed while rotating in a specific direction. The flight log at the time is as follows: https://review.px4.io/plot_app?log=27d420c6-eebd-4dd7-98f4-cdeb13bde814 According to the log, the aircraft outputted maximum PWM in the opposite direction of rotation, and not only yaw control but also roll and pitch control were virtually impossible, leading me to believe that there might be a motor malfunction. Yet, during the next flight, a baffling event took place. The same symptom occurred while hovering, but the direction of rotation was reversed. The flight log at the time is as follows: https://review.px4.io/plot_app?log=50c3d0fb-4cd2-4b00-94d8-2b6670c1a66a Since the same symptom occurred but with an opposite direction of rotation, if it were a motor problem, the problematic motors should have been the ones rotating in opposite directions in both flights. However, the motors were almost new, and the probability of simultaneous failure in two motors seemed low. I am posting this message as I suspect that there might be a hardware-related issue with Hobbywing X8 or Pix32v6, or a PX4 setting issue that I am unaware of. One point of concern is that when I calculated the thr_mdl_fac value based on the Hobbywing X8 datasheet, the result was 1.02, so I arbitrarily applied a value of 0.4. I wonder if this value might affect the operation of the motor and the speed controller. Thank you for taking the time to read this lengthy message, and I eagerly await your responses. Sincerely,"
+  },
+  {
+    "case_id": "px4:31953",
+    "source": "px4",
+    "Thread Number": "29",
+    "Thread Title": "Multicopter wouldn't stabilize during test flight, crashed",
+    "Thread Link": "https://discuss.px4.io/t/multicopter-wouldnt-stabilize-during-test-flight-crashed/31953",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "In my college course, I\u2019ve been having to teach myself how to fly a multicopter. It can finally get off the ground, but the drone violently oscillates when trying to stabilize itself. Here\u2019s a link to the flight log for this flight, and here\u2019s a link to a video my partner took of the failed flight. Since the drone was moving so unpredictably, I haven\u2019t taken it out to try again yet. I\u2019ve been reading through the PID documentation for troubleshooting steps, but since I\u2019m so new to this, any ideas on how I should tune the PID before doing another test flight would be greatly appreciated. Here\u2019s what I\u2019ve verified since this failed flight: The motors are all spinning correctly The CW/CCW blades are on the correct motors The motor mappings match the given PX4 diagram in QGroundControl for an Octorotor x airframe The ESC and other sensors have been calibrated None of the motors stop spinning when the drone is armed and tilted on each side (tested this with throttle engaged and propellers removed) I\u2019m brand new to making forum posts like this, so please let me know what other information I can provide to help figure out how I can solve this issue, and any help is immensely appreciated."
+  },
+  {
+    "case_id": "px4:31968",
+    "source": "px4",
+    "Thread Number": "30",
+    "Thread Title": "Slow oscillation on position hold",
+    "Thread Link": "https://discuss.px4.io/t/slow-oscillation-on-position-hold/31968",
+    "Symptom(s)": "local position",
+    "first_author_post": "Hello, This is my first time using optical flow for position hold and it\u2019s mostly good, but the drone tends to move back and forth by ~20cm slowly. I\u2019ve tried adjusting the MPC_XY_P setting but it doesn\u2019t seem to affect it very much when I look at the logs. image1680\u00d7672 67.5 KB Any suggestions for other parameters to try adjusting? There isn\u2019t a lot of documentation for tuning position hold so I thought I\u2019d ask here! Thanks! UAV Quadcopter w/5\" rotors ArkFlow optical flow module ModalAI Flight Core Carbon fiber frame Log: Flight Review"
+  },
+  {
+    "case_id": "px4:32025",
+    "source": "px4",
+    "Thread Number": "31",
+    "Thread Title": "Pixhawk 6c Strong Magnetic Interference",
+    "Thread Link": "https://discuss.px4.io/t/pixhawk-6c-strong-magnetic-interference/32025",
+    "Symptom(s)": "Interference",
+    "first_author_post": "I am wondering if someone faced this issue before I am having many errors with PX4 1.14 Beta, these errors are showing in QGC as: Preflight Fail: Yaw estimate error Strong magnetic interference Preflight Fail: Heading estimates not stable Preflight Fail: attitude failure (roll) I have to use 1.14 beta to be able to use the MicroDDS with ROS 2 foxy. I tried to re-calibrate the Pixhawk 6c outside the building by carrying the flight controller only to avoid any interference, and I am still having the same issue (although I will be using the quadcopter in-door). These errors are not showing with Px4 1.13.3 stable release. I performed a forced arming through nsh (mavlink console) and here is the log file https://logs.px4.io/plot_app?log=dbf5ac3a-668b-4c8a-8537-46a3618b2d5f The Pixhawk is new I just got it last week"
+  },
+  {
+    "case_id": "px4:32278",
+    "source": "px4",
+    "Thread Number": "32",
+    "Thread Title": "cannot use position control mode and the heading is 180 degree wrong reversed compass wrong outdoor but correct indoor",
+    "Thread Link": "https://discuss.px4.io/t/cannot-use-position-control-mode-and-the-heading-is-180-degree-wrong-reversed-compass-wrong-outdoor-but-correct-indoor/32278",
+    "Symptom(s)": "Compass, local position",
+    "first_author_post": "After updating the firmware to 1.13.3 by QGroundcontrol.\n\nimage1920\u00d71078 88 KB\n\nThe QGroundcontrol keeps showing the mode \u201cStabilized\u201d, and cannot switch to the mode \u201cPosition control\u201d\nIn the past, the drone should change to \u201cPosition control\u201d mode automatically.\nWhen trying to switch \u201cPosition control\u201d mode, it shows the error\n\"Switch to mode \u201cPosition control\u201d is currently not possible . check for a valid position estimate \"\nAfter recalibrating, upload firmware, and reboot, the error disappears.\nHowever, the drone still cannot switch to the \"Position control \" mode.\nThe drone only can use \u201cstabilized\u201d and \"manual \" modes now.\nIt is wired that the light of GPS keeps red and purple.\n\n\n\n\n\nHowever, I tried two different open locations and detected 10~15 GPS satellites.\nThe number of GPS should be good enough for \u201cPosition control\u201d mode.\nMoreover, the heading of the drone (red arrow) becomes wrong.\nThe red arrow is 180 degree different from the PX4 flight controller, even though I already calibrated compass, gyroscope, accelerometer and level horizon, again.\n\nI also tried to change \u201cROTATION_YAW_180\u201d, but it still cannot work.\n\nimage1919\u00d7927 64.1 KB\n\nBefore updating the firmware,\nI remember that  the light of GPS should turn green automatically and then allows for \u201cPosition control\u201d mode.\nThe orientation was \u201cROTATION_NONE\u201d, and the heading is correct as same as PX4 flight controller.\n\nimage1952\u00d7838 63.6 KB\n\nOne possible reason may be\nYesterday, we tried to update the sampling rate of the IMU and lidar-lite by QGroundControl.\nHowever, we already change all parameters back to the default.\n\nimage1940\u00d71031 121 KB\n\nQGroundControl version is v4.2.1\n\nThere is the log file.\nThank you very much for your help.\nBy the way, if indoor, the compass (red arrow) will be correct.\n180 degree reversed compass happens outdoor\n\nimage1919\u00d7774 129 KB"
+  },
+  {
+    "case_id": "px4:33419",
+    "source": "px4",
+    "Thread Number": "33",
+    "Thread Title": "hexarotor flips during takeoff",
+    "Thread Link": "https://discuss.px4.io/t/hexarotor-flips-during-takeoff/33419",
+    "Symptom(s)": "Attitude, RC-in-out",
+    "first_author_post": "Hi there,\nI\u2019m currently working on a small hexarotor with a 330mm custom frame. So far I was not able to get it to fly at all, because during takeoff it always flips over, no matter which flight mode I use.\nBecause the drone is aimed to fly indoor, it doesn\u2019t use GPS, but Optical Flow (Ark Flow module) for improved position estimate.\nToday I did a few flight tests with the drone attached to a safety rope. I tried to takeoff in position mode and in takeoff mode. Additionally I tried to get it to fly in stabilized mode from a hanging position.\nAll three tries showed similar results, also regarding the log files. The motor output plots of the flight tests in position and takeoff mode show that the motors don\u2019t spin up evenly. In the end the extreme deviation of the motor outputs causes the drone to flip. However the cause of this is still not clear to me, although it seems like it\u2019s trying to reach a position that\u2019s far off.\nAll tests were performed using a fresh build from todays release/v1.14 branch.\nHere are the flight logs and videos (slowed down around the time of the flip). Unfortunately there is no video of the test using takeoff mode.\nPosition Mode: https://review.px4.io/plot_app?log=f0ea4635-feb6-4814-a07a-e67486724ff0\nhttps://drive.google.com/file/d/1xxHrmAZ0IYKrFpK9LDbvvHjM70VSKvjs/view?usp=sharing\nTakeoff Mode: https://review.px4.io/plot_app?log=a1be3913-f278-4d6e-a675-e283bedc39a6\nStabilized Mode: https://review.px4.io/plot_app?log=0a543256-0dcc-4349-8077-96f67eae4b07\nhttps://drive.google.com/file/d/1B9QOeaLbaqPLP9a6tbRK3XwTuSJlGuwT/view?usp=sharing\nIf you need any further information about the setup and configuration, please let me know.\nAs I\u2019m an absolute beginner with PX4 and drones in general, any help would be greatly appreciated.\nGreetings\nS\u00f6ren"
+  },
+  {
+    "case_id": "px4:33705",
+    "source": "px4",
+    "Thread Number": "34",
+    "Thread Title": "pid tuning for a small flying wing 47 cm wingspan",
+    "Thread Link": "https://discuss.px4.io/t/pid-tuning-for-a-small-flying-wing-47-cm-wingspan/33705",
+    "Symptom(s)": "Attitude, Tuning",
+    "first_author_post": "PID tuning of a Flying Wing\nI have been tuning the PID values of a small (47 cm wingspan) Flying Wing, and noticed that the default values result in oscillations at 5Hz.\nThe wing is the one shown in the video below, which is incredibly agile (and almost impossible to control manually):\n\n\n\n\nFlight with Default PID\nimage2176\u00d71389 309 KB\nWe can observe 5Hz oscillation in roll (and pitch), and the gains were following:\nFW_RR_D, 0.0\nFW_RR_FF, 0.5\nFW_RR_I, 0.10000000149011612\nFW_RR_IMAX, 0.20000000298023224\nFW_RR_P, 0.05000000074505806\n\nHere\u2019s a log: Flight Review\nFlight with reduced FF and P gains\nimage1589\u00d71026 131 KB\nI reduced the FF (0.5 \u2192 0.25) and P gain (0.05 \u2192 0.03), like following:\nFW_RR_D, 0.0\nFW_RR_FF, 0.25\nFW_RR_I, 0.10000000149011612\nFW_RR_IMAX, 0.20000000298023224\nFW_RR_P, 0.029999999329447746\n\nAnd from this, I was actually surprised that the oscillation didn\u2019t really improve even with smaller FF and P gains .\nHere\u2019s a log: Flight Review\nDiscussion\nThe tuning guide suggests to set PID gains to minimum, then start with increasing the FF gain, then tune P, D, and I each.\nQuestions\nSo I had 4 questions:\nHow is it possible that reducing the FF gain and P gain still results in a similar oscillation? Shouldn\u2019t they have been a bit better?\nWhether the FW_R_TC for the attitude controller was perhaps too aggressive (which I thought should be the case however, since it\u2019s a small wing).\nWhether the D term should be added (currently it\u2019s 0), as without the D, can Fixed Wings achieve the desired attitude without an overshoot?\nWhether the auto-tune (which I would try after getting the initial FF gains more satisfactory and with no oscillation) would also work well for such agile platform (this wing is essentially not controllable with manual control)\nThanks in advance!\nNotes\nRelevant article: Followup of 7/13/22 devcall, FF/Kp/Ki gains ratios"
+  },
+  {
+    "case_id": "px4:35326",
+    "source": "px4",
+    "Thread Number": "35",
+    "Thread Title": "1.14 Stable Holybro X500 V2 Motors Ramp down",
+    "Thread Link": "https://discuss.px4.io/t/1-14-stable-holybro-x500-v2-motors-ramp-down/35326",
+    "Symptom(s)": "RC-in-out",
+    "first_author_post": "I arm, and throttle up. Back two motors start spinning down. I am in manual mode. I am on 1.14. This does not happen in acro mode Google Photos New video by Andrew Wilkins I do the same test in 1.13.3 and do not see this issue Google Photos New video by Andrew Wilkins In 1.14, I reset ALL of the pids, and was able to take the x500 V2 off. Here is my question Is this expected. Was the flight controller changed enough in 1.14 that I need to retune the drone\u2026and if I do, does Holybro have that param file posted somewhere?"
+  },
+  {
+    "case_id": "px4:36455",
+    "source": "px4",
+    "Thread Number": "36",
+    "Thread Title": "Optical Flow Oscillations",
+    "Thread Link": "https://discuss.px4.io/t/optical-flow-oscillations/36455",
+    "Symptom(s)": "Attitude, local position",
+    "first_author_post": "Hello, I am tuning a larger 4 arm octocopter. It flies well in manual flight mode, and I can not see anything drastically off with the PIDS, https://review.px4.io/plot_app?plots=pid_analysis&log=d9cc7634-8c02-4f0e-81c0-56526c2d7d0c but once I move to position flight mode I am seeing strong oscillations. (We are using optical flow with the Ark Flow) https://review.px4.io/plot_app?log=2a7e9d1f-e62b-4ca9-ac3e-d47e2d9b2df3 Just hoping for a bit more guidance into what I should be looking into for further debug. velocity PID loop optical flow settings etc\u2026 Thank you in advance"
+  },
+  {
+    "case_id": "px4:37777",
+    "source": "px4",
+    "Thread Number": "37",
+    "Thread Title": "Issue with Arming via QGroundControl when EKF2_MAG_TYPE is Set to None",
+    "Thread Link": "https://discuss.px4.io/t/issue-with-arming-via-qgroundcontrol-when-ekf2-mag-type-is-set-to-none/37777",
+    "Symptom(s)": "",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:39083",
+    "source": "px4",
+    "Thread Number": "38",
+    "Thread Title": "Drone losing position / crashing in Offboard mode",
+    "Thread Link": "https://discuss.px4.io/t/drone-losing-position-crashing-in-offboard-mode/39083",
+    "Symptom(s)": "Attitude",
+    "first_author_post": "Hello everyone, I am trying to run GPS denied navigation using VIO with the help of a tracking camera and a companion computer. My hardware setup is Flight Controller: CubeOrange PX4 version: v1.14.3 (Stable) Companion Computer: RB5 Development Kit I am trying to use offbaord mode and do navigation using MAVSDK, but the problem I am facing is, whenever I switch to offboard, the drone crashes, and it is always in only one direction. It always tilts to the rear left of the drone and falls down. Initially I used an optical flow sensor for position hold, later I tried position hold only with external vision and position hold is very good, I can navigate seamlessly around using RC in position hold only with external vision, I tried fusing both EV and OF, position hold was good, but the offboard problem is there even with both EV and OF fused together. I have attached the logs below for your reference. https://review.px4.io/plot_app?log=e4c9f0f3-df81-4d49-94f0-a9d5b06037c1 I have switched to offboard mode twice, one is near 6:54:00 and another time is around 7:11:00 for the above log. https://review.px4.io/plot_app?log=52346209-bb6a-46c0-9eb4-426c1c93c620 For this log, I have switched to offboard at 1:30:00 I also checked the logs in Flightplot, and here is the estimator attitude and the vehicle attitude. Screenshot 2024-06-05 at 11.47.20 AM1920\u00d71013 147 KB @rroche @JulianOes Can you please help me with this? Thank you."
+  },
+  {
+    "case_id": "px4:40124",
+    "source": "px4",
+    "Thread Number": "39",
+    "Thread Title": "High Vibration and Accelerometer issues",
+    "Thread Link": "https://discuss.px4.io/t/high-vibration-and-accelerometer-issues/40124",
+    "Symptom(s)": "Vibration-Accel",
+    "first_author_post": "Hello, I am experiencing some issues with accelerometers and vibration. I am using a Pixhawk6C on a quad. When I was using ArduPilot, the flight performance was excellent. However, after switching to PX4, I encountered significant flight vibrations. Here are the logs and vibration graphs: https://logs.px4.io/plot_app?log=076fbf64-c1e0-46db-a746-ee0ef385ab01 1789\u00d7670 57.1 KB I identified that the issue was resonance caused by the damping pad by examining the logs. So, I removed the pad. The flight performance improved, but the vibration levels in the flight logs remained bad. Additionally, when I attempted to fly using an onboard computer later, the vibration levels were incredibly high, leading to a crash. I also occasionally experienced clips during flight testing. Here are the vibration graphs and logs for RC-controlled flights: https://logs.px4.io/plot_app?log=dfcf7072-5a96-4c13-9fc2-f4fd22efb1ff 2802\u00d7674 102 KB And here are the ones for onboard computer flights: https://logs.px4.io/plot_app?log=4afed8e7-f766-48c9-afe4-5cf8266ea246 3812\u00d7681 105 KB I later tried adjusting IMU_DGYRO_CUTOFF to 15 and IMU_GYRO_CUTOFF to 30, which significantly improved the flight conditions, but the vibration levels are still high. I am unsure how to further improve the situation. https://logs.px4.io/plot_app?log=307c3123-c907-49cd-93b9-9a23d0565223 image815\u00d7674 70 KB The drone\u2019s structure is very simple, consisting only of motors, ESCs, a power distribution board, GPS, an RC receiver, a laser rangefinder, and the Pixhawk6C, all tightly secured. The Pixhawk6C is mounted on the frame using foam padding. cgi-bin_mmwebwx-bin_webwxgetmsgimg_&MsgID=20411247951966770&skey=@crypt_d00fdee6_448a3c88bf65575c692d5aeafba11901&mmweb_appid=wx_webfilehelper1920\u00d7864 293 KB I believe it\u2019s a hardware structure issue, but I am not sure how to address it. Any advice would be greatly appreciated. Thanks."
+  },
+  {
+    "case_id": "px4:40198",
+    "source": "px4",
+    "Thread Number": "40",
+    "Thread Title": "unexplained yaw with no input",
+    "Thread Link": "https://discuss.px4.io/t/unexplained-yaw-with-no-input/40198",
+    "Symptom(s)": "Attitude, RC-in-out",
+    "first_author_post": "Hi everyone;\nI had some weird behavior on a hexacopter that I can\u2019t explain. It\u2019s a Tarot X6 using Pixhawk 6C and PX4 v 1.13.3.  Whenever I take it off, it has a tendency to yaw by itself on a random basis.  However on one flight, it started to yaw continuously in a circular motion.  This is the log file.\nFlight Review - Hexarotor (px4.io)\nIt didn\u2019t do this on previous flights as seen in the log:\nFlight Review - Hexarotor (px4.io)\nI notice that the Actuator Output graph is different on these two flights.  The one with the problem shows the PWM signals bottoming out.  I\u2019m wondering why this happened and whether its related to the problem.\nAny help will be appreciated.\nJoe"
+  },
+  {
+    "case_id": "px4:40866",
+    "source": "px4",
+    "Thread Number": "41",
+    "Thread Title": "Cause of huge yaw spike",
+    "Thread Link": "https://discuss.px4.io/t/cause-of-huge-yaw-spike/40866",
+    "Symptom(s)": "Attitude, Interference",
+    "first_author_post": "While testing 1.15.0 release on our platform, we experienced a strange event and I would like to figure out why it happened (also to understand EKF2 estimation better). We were testing in an enclosed arena, using Optical Flow and EKF2 GPS aiding turned off. Just after lift off our logs indicate a spike in the Yaw rate estimate and a jump in the Yaw setpoint: image760\u00d7669 72 KB The cause cannot be RC input, as the goal of the test was to lift of, hover and get down without any movements in X/Y axes, so only the Thrust was operated: image732\u00d7353 25.6 KB image722\u00d7339 27.1 KB It is hard to say if the magnetometer data was cause or result of the jump: image733\u00d7335 32.1 KB How else can I check the cause of that spike? I have access to the ULog file and can plot the full logs in the PlotJuggler as well."
+  },
+  {
+    "case_id": "px4:41977",
+    "source": "px4",
+    "Thread Number": "42",
+    "Thread Title": "toilet bowl motion while using external vision and ros2",
+    "Thread Link": "https://discuss.px4.io/t/toilet-bowl-motion-while-using-external-vision-and-ros2/41977",
+    "Symptom(s)": "Linear motion",
+    "first_author_post": "Hi. I am using X650 Holybro kit with Lidar as an external vision system. I have integrated the system with ROS2. Followed the px4 and ROS2 guide. My issue is that the drone depicts toilet bowl motion in position mode. I am unable to understand why is this happening. I am attaching the log as well. Any suggestions would be highly appreciated.\nLog file: https://review.px4.io/plot_app?log=9222b710-7779-4aff-92a6-f420f18b78b2"
+  },
+  {
+    "case_id": "px4:42042",
+    "source": "px4",
+    "Thread Number": "43",
+    "Thread Title": "MAVROS Offboard Mode Setting GPS location target - Drop in Altitude",
+    "Thread Link": "https://discuss.px4.io/t/mavros-offboard-mode-setting-gps-location-target-drop-in-altitude/42042",
+    "Symptom(s)": "Altitude data",
+    "first_author_post": "Greetings! I am using MAVROS to control a quadcopter drone with a companion computer under OFFBOARD mode. I am able to establish the mavros communication between Pixhawk (PX4 1.15 firmware) and companion computer (Jetson device). When I tried to send GPS location target using GlobalPositionTarget mavros publisher, the drone is moving to the correct GPS location (Lat, Long), stops at the location correctly and continues to hover. However, the altitude is dropping drastically along the way while it moves from the initial location to the target location. I tried setting the altitude values to 0m, 1m, 2m, however it does not make any difference. Sharing the portion of code I am using currently below: def construct_global_position_target(lat, lon, alt): target_raw_globalpose = GlobalPositionTarget() target_raw_globalpose.header.stamp = rospy.Time.now() target_raw_globalpose.coordinate_frame = 6 #FRAME_GLOBAL_REL_ALT target_raw_globalpose.type_mask = 4088 target_raw_globalpose.latitude= lat target_raw_globalpose.longitude = lon target_raw_globalpose.altitude = alt return target_raw_globalpose global_target_pub = rospy.Publisher('mavros/setpoint_raw/global', GlobalPositionTarget, queue_size=10) cur_global_pos_target = construct_global_position_target(lat, lon, alt) global_target_pub.publish(cur_global_pos_target) I would be happy to provide more details regarding this. Thanks in advance!"
+  },
+  {
+    "case_id": "px4:42750",
+    "source": "px4",
+    "Thread Number": "44",
+    "Thread Title": "First Test Flight of Holybro X650 - Drone did not take off",
+    "Thread Link": "https://discuss.px4.io/t/first-test-flight-of-holybro-x650-drone-did-not-take-off/42750",
+    "Symptom(s)": "local position",
+    "first_author_post": "Hello everyone, I recently conducted the first test flight of my Holybro X650 despite some ongoing issues with motor pin reconnections (described in a separate thread). Here\u2019s a summary of the flight and the challenges I faced: Flight Summary: The drone and its subsystems (compass, GPS, motors, and receiver) appeared to work as expected. Propellers were spinning, and there was a stable connection to both the remote control and the ground station via telemetry. However, the drone did not lift off the ground. Details and Observations: Battery Voltage: Before the flight, I checked the battery charge with a multimeter. It showed 15.3V, while the fully charged voltage should be around 16.4V (4S LiPo). Environmental Conditions: It is currently winter, and the temperature during the test was -3\u00b0C. My Assumptions: I suspect the drone\u2019s failure to take off is primarily due to an insufficient battery charge. However, I am unsure if other factors might also be contributing, such as: Power Distribution Issues: Could there be inefficiencies or wiring problems in the power system? ESC Calibration: Could improperly calibrated ESCs limit the motor output and prevent the drone from lifting off? Question to the Community: Has anyone experienced similar issues where the drone won\u2019t take off even though all systems seem to be working? I\u2019d appreciate any advice or recommendations on what else to check or test before my next attempt. Thank you in advance!"
+  },
+  {
+    "case_id": "px4:44208",
+    "source": "px4",
+    "Thread Number": "45",
+    "Thread Title": "autotune for larger uavs",
+    "Thread Link": "https://discuss.px4.io/t/autotune-for-larger-uavs/44208",
+    "Symptom(s)": "Attitude, Tuning",
+    "first_author_post": "Hello!  Curious if anyone else has had problems with larger UAV frames and autotune, and if so, have you found any fixes to prevent crashes?\nWe\u2019re running into an issue with Autotune on a large quadcopter (16\" props).\n\nAutotune worked beautifully and the drone appears to fly perfectly afterwards, with logs showing minimal vibration and almost perfect roll/pitch rate tracking.\nIt flies perfectly in altitude hold mode and appears to fly well in position hold with autotune\nIn certain cases the drone goes into unstable oscillations and crashes with the autotune PIDs (e.g. a client immediately gave it full left roll, then full right roll, then no roll and it goes into an increasing oscillation and crashes)\n\nThe only solution we\u2019ve found for them is to reduce all gains by about 50% and make the drone substantially less nimble and limiting the maximum rate on pitch and roll axes and various MPC settings to reduce aggressiveness.\nWe have the UAV back for repairs and it flies much worse than it did with autotune settings, so trying to find a crash-proof middle ground before we send it back.\nThanks in advance for any ideas or suggestions!"
+  },
+  {
+    "case_id": "px4:45761",
+    "source": "px4",
+    "Thread Number": "46",
+    "Thread Title": "S500 has propellers spinning but doesn't take off",
+    "Thread Link": "https://discuss.px4.io/t/s500-has-propellers-spinning-but-doesnt-take-off/45761",
+    "Symptom(s)": "RC-in-out",
+    "first_author_post": "Hi there, I have built an almost exact replica of an S500 drone I already have, which is flying fine. The specs are: PixracerPro (This is the only different component to the existing drone, which has a Pixracer) 4S battery Brother Hobby 900 KV Avenger V3 motors TMotor F45A ESCs (interfaced with Dshot600 on channels Main 1-4) The Problem: The main problem is that after arming, I can increase the rotor speed by putting more throttle, but it never reaches as high RPM as the other drone and doesn\u2019t take off. One sub-problem is that there is a lot of drift in the state estimation, I don\u2019t really care about odometry but the pitch and roll don\u2019t look stable in the logs. See this log file, where I used Manual mode, so the pitch and roll estimates are used for control. In the motor outputs section, you can clearly see that right after boot, the motors spin at the same speed, but as the drift accumulates, the drone tries to counteract by throttling some motors down. In this other log file I have switched on Acro mode, so the estimator is not used for control. Here, we see that the motor outputs are nicely going up to 1.0 in synchrony. But still, the drone doesn\u2019t take off, even though it\u2019s close at full throttle. Also, after roughly 70 % throttle, the rpm don\u2019t audibly increase. I would like to first get this problem sorted, as I see it more problematic. What I\u2019ve tried (nothing helped): Switching to PWM communication between ESC and PixracerPro, and calibrating it. Measured resistances to rule out that the motors don\u2019t get enough current. Everyting is at roughl 0.1 Ohm, so should be fine Tightened the lock nuts, from the impression on the props, it looks like the motors are not free spinning. Throtteling without props. Audibly it sounds like the motors stop spinning faster at the same 70 % throttle. Made a slow-mo of the props while spinning, they go the right way around. Some general things comparing the new drone to the old one: the pitch of the ESC bootup sequence seems lower. the bootup sequence does not go 123 1 3(1 is low pitch, 3 is high pitch) but only 123. So according to the doc the esc does not detect the 0 throttle position and does not signal readiness, even though afterwards it allows spinning the props. But this should not be a problem because I\u2019m using Dshot, should it? For comparison, this flight log is from the the other functioning drone. The odometry also drifts during throttle-up but after takeoff, pitch and roll become stable. I kind of ran out of ideas, so would appreciate ideas a lot for things I could try or I should fix. Thanks already! lordreas"
+  },
+  {
+    "case_id": "px4:47847",
+    "source": "px4",
+    "Thread Number": "47",
+    "Thread Title": "Control Allocation Issue After Motor Failure on a Y6 Coaxial Drone ",
+    "Thread Link": "https://discuss.px4.io/t/control-allocation-issue-after-motor-failure-on-a-y6-coaxial-drone/47847 ",
+    "Symptom(s)": "Attitude, Altitude data, RC-in-out",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:48442",
+    "source": "px4",
+    "Thread Number": "48",
+    "Thread Title": "Pixhawk v6 mini reboot & ESC failure when throttling up \u2013 15\u201d quad",
+    "Thread Link": "https://discuss.px4.io/t/pixhawk-v6-mini-reboot-esc-failure-when-throttling-up-15-quad/48442",
+    "Symptom(s)": "Altitude data, RC-in-out",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:48512",
+    "source": "px4",
+    "Thread Number": "49",
+    "Thread Title": "Drone crash - Altitude Failure(roll)&Failsafe warning",
+    "Thread Link": "https://discuss.px4.io/t/drone-crash-altitude-failure-roll-failsafe-warning/48512",
+    "Symptom(s)": "Vibration-Accel",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:48613",
+    "source": "px4",
+    "Thread Number": "50",
+    "Thread Title": "Very Agressive Roll Move and Crash",
+    "Thread Link": "https://discuss.px4.io/t/very-agressive-roll-move-and-crash/48613 ",
+    "Symptom(s)": "Attitude",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:48650",
+    "source": "px4",
+    "Thread Number": "51",
+    "Thread Title": "Motors burnt - tuning too aggressive?",
+    "Thread Link": "https://discuss.px4.io/t/motors-burnt-tuning-too-aggressive/48650",
+    "Symptom(s)": "Attitude, Vibration-Accel",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:48820",
+    "source": "px4",
+    "Thread Number": "52",
+    "Thread Title": "Optical Flow intstability",
+    "Thread Link": "https://discuss.px4.io/t/optical-flow-intstability/48820 ",
+    "Symptom(s)": "local position, Altitude data",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:49032",
+    "source": "px4",
+    "Thread Number": "53",
+    "Thread Title": "Pitch/Roll control issues on X500 with Pixhawk 6X (PX4 v1.17) ",
+    "Thread Link": "https://discuss.px4.io/t/pitch-roll-control-issues-on-x500-with-pixhawk-6x-px4-v1-17/49032 ",
+    "Symptom(s)": "RC-in-out, Attitude",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:49066",
+    "source": "px4",
+    "Thread Number": "54",
+    "Thread Title": "Position Hold Low Frequency Vibration on Pavo20 Copter, any idea? ",
+    "Thread Link": "https://discuss.px4.io/t/position-hold-low-frequency-vibration-on-pavo20-copter-any-idea/49066 ",
+    "Symptom(s)": "Vibration-Accel, Attitude",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:49166",
+    "source": "px4",
+    "Thread Number": "55",
+    "Thread Title": "Help Debugging 8 kg Custom VTOL: Vibration, Motor Saturation & Battery Failsafe",
+    "Thread Link": "https://discuss.px4.io/t/help-debugging-8-kg-custom-vtol-vibration-motor-saturation-battery-failsafe/49166 ",
+    "Symptom(s)": "Vibration-Accel, RC-in-out, Power",
+    "first_author_post": ""
+  },
+  {
+    "case_id": "px4:7961",
+    "source": "px4",
+    "Thread Number": "56",
+    "Thread Title": "why yaw is moving slowly ccw in position control",
+    "Thread Link": "https://discuss.px4.io/t/why-yaw-is-moving-slowly-ccw-in-position-control/7961",
+    "Symptom(s)": "Attitude, manual control",
+    "first_author_post": "As seen in the plot, yaw set point is moving slowly in ccw direction while flying in position control mode.\n\nyaw_moving.png798\u00d7335 32.9 KB\n\nhttps://logs.px4.io/plot_app?log=46ddb52d-9e82-4e86-bacc-257c7e29f666\nAlso plotted with my rc input and there is yaw command is not moving.\n\nyaw_moving_rcInput.png863\u00d7630 24.9 KB\n\nI noticed the magnetic field around the area is not so good but it does not explain setpoint is moving.\nEven if the magnetic sensor is off by certain amount, setpoint should maintain it\u2019s initial setpoint.\nIs this intentional behavior?\nCan anyone experienced this issue before?\nKyu"
+  },
+  {
+    "case_id": "px4:8154",
+    "source": "px4",
+    "Thread Number": "57",
+    "Thread Title": "Indoor position hold using ekf2 with flow sensor has toilet bowling",
+    "Thread Link": "https://discuss.px4.io/t/indoor-position-hold-using-ekf2-with-flow-sensor-has-toilet-bowling/8154",
+    "Symptom(s)": "Attitude, Compass",
+    "first_author_post": "Indoor position hold becomes toilet bowling as seen below video. Build is from https://github.com/PX4/Firmware/tree/crazyflie_optflow and pmw3901 sensor used for flow sensor. I noticed magnetic field around this room is not so good and might affect the performance of ekf2. Is there a way to make ekf2 more tolerable to poor compass? I am asking because some other reference drones such as hover camer or DJI\u2019s spark flies just fine in the same area."
+  },
+  {
+    "case_id": "px4:9051",
+    "source": "px4",
+    "Thread Number": "58",
+    "Thread Title": "landing with the hiccup",
+    "Thread Link": "https://discuss.px4.io/t/landing-with-the-hiccup/9051",
+    "Symptom(s)": "RC-in-out, CTUN",
+    "first_author_post": "Hello\nI am testing a quadcopter frame Tarot 650 Sport (motors Trarot 4114 with T-Motor 1555   blades)  with a Pixhawk 4. I have a little problem during the landing. Some seconds before the automatic disarmed, the motors give an acceleration unbalanced at the back. The propellers give a short push up,  I affraid by a reversal of the drone. Have you somes ideas about this case ?\nThank you"
+  },
+  {
+    "case_id": "px4:9384",
+    "source": "px4",
+    "Thread Number": "59",
+    "Thread Title": "pixracer with t rex 250 tail lock",
+    "Thread Link": "https://discuss.px4.io/t/pixracer-with-t-rex-250-tail-lock/9384",
+    "Symptom(s)": "Attitude, RC-in-out, manual control",
+    "first_author_post": "I am trying to control my T-REX 250 with Pixracer. I will try to provide as much information as possible.\n\nThe Helicopter is set up using the existing Blade 130x frame in QGC.\nIm using a Spektrum Dx8 for manual flight control.\nCalibrated the sensors and Radio.\nEdited the mixer according to the pitch and throttle curve using the data sheet of the T-REX 250.\nThe helicopter produces Thrust, however the tail does not lock. The Helicopter seems to spin in anti-clockwise direction when I apply sufficient throttle for take off.\nWhen I move my channel 1 stick (ROLL) the rudder servo will move. However, when I am moving the channel 4 stick (YAW) the rudder will not move.\n\nAbove are all observations and steps I have taken. Below is a link of the log interpretation:\nhttps://logs.px4.io/plot_app?log=73dff36c-004c-4362-8d17-a07e7bdc90e7\nA sense of direction towards where I need to improve or a change is required in the system will be very helpful.\nRegards,\nJunaid."
+  }
+]
